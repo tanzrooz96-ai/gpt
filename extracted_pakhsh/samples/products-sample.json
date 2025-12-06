@@ -1,0 +1,50 @@
+[
+    {
+        "name": "نوشابه زمزم ۱.۵ لیتری",
+        "code": "ZAM-150",
+        "price": 45000,
+        "stock": 500,
+        "category": "نوشابه",
+        "points": 2
+    },
+    {
+        "name": "نوشابه زمزم ۳۰۰ میلی",
+        "code": "ZAM-300",
+        "price": 18000,
+        "stock": 1000,
+        "category": "نوشابه",
+        "points": 1
+    },
+    {
+        "name": "دلستر هلو بهنوش",
+        "code": "BEH-DH",
+        "price": 35000,
+        "stock": 300,
+        "category": "دلستر",
+        "points": 2
+    },
+    {
+        "name": "دلستر لیمو بهنوش",
+        "code": "BEH-DL",
+        "price": 35000,
+        "stock": 400,
+        "category": "دلستر",
+        "points": 2
+    },
+    {
+        "name": "آب معدنی ۱.۵ لیتری",
+        "code": "WAT-150",
+        "price": 12000,
+        "stock": 2000,
+        "category": "آب",
+        "points": 1
+    },
+    {
+        "name": "انرژی‌زا ردبول",
+        "code": "RB-250",
+        "price": 95000,
+        "stock": 200,
+        "category": "انرژی‌زا",
+        "points": 5
+    }
+]

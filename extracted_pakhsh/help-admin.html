@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای مدیر - پخش برادران ۳</title>
+    <style>
+        :root {
+            --primary: #ef4444;
+            --primary-light: #fee2e2;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; padding: 2rem; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        h1 { text-align: center; color: var(--primary); margin-bottom: 2rem; font-size: 1.8rem; }
+        h2 { color: var(--primary); margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary-light); font-size: 1.3rem; }
+        h3 { color: var(--text); margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
+        
+        .card { background: var(--bg-card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        
+        .tip { background: #dbeafe; border-right: 4px solid var(--info); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .warning { background: #fef3c7; border-right: 4px solid var(--warning); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .success { background: #dcfce7; border-right: 4px solid var(--success); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .danger { background: var(--primary-light); border-right: 4px solid var(--primary); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        
+        ul, ol { padding-right: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.5rem 0; }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .feature-item { background: var(--bg); padding: 1rem; border-radius: 8px; text-align: center; }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { border: 1px solid var(--border); padding: 0.75rem; text-align: right; }
+        th { background: var(--bg); }
+        
+        kbd { background: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border); font-family: inherit; }
+        
+        @media (max-width: 640px) { body { padding: 1rem; } h1 { font-size: 1.4rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ راهنمای جامع مدیر سیستم</h1>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">سیستم مدیریت توزیع پخش برادران ۳ - نسخه ۱۰</p>
+        
+        <div class="card">
+            <h2>🏠 داشبورد مدیریت</h2>
+            <p>نمای کلی از وضعیت سیستم:</p>
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon">👥</div><strong>کارمندان</strong><p>تعداد کل کارمندان</p></div>
+                <div class="feature-item"><div class="feature-icon">🏪</div><strong>مشتریان</strong><p>تعداد کل مشتریان</p></div>
+                <div class="feature-item"><div class="feature-icon">📦</div><strong>کالاها</strong><p>تعداد کل کالاها</p></div>
+                <div class="feature-item"><div class="feature-icon">📄</div><strong>فاکتورها</strong><p>تعداد کل فاکتورها</p></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>👥 مدیریت کارمندان</h2>
+            
+            <h3>افزودن کارمند جدید</h3>
+            <ol>
+                <li>به صفحه <kbd>کارمندان</kbd> بروید</li>
+                <li>روی <kbd>کارمند جدید</kbd> کلیک کنید</li>
+                <li>اطلاعات را وارد کنید:
+                    <ul>
+                        <li>نام و نام خانوادگی</li>
+                        <li>نام کاربری (یکتا)</li>
+                        <li>رمز عبور</li>
+                        <li>نقش (ویزیتور/سوپروایزر/مدیر)</li>
+                        <li>کد ویزیتور (اختیاری)</li>
+                        <li>رنگ نشانگر</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>نقش‌ها</h3>
+            <table>
+                <tr><th>نقش</th><th>دسترسی‌ها</th></tr>
+                <tr><td>ویزیتور</td><td>ثبت ویزیت، ثبت سفارش، مشاهده امتیازات</td></tr>
+                <tr><td>سوپروایزر</td><td>نظارت بر ویزیتورها، تأیید سفارشات، گزارشات</td></tr>
+                <tr><td>مدیر</td><td>دسترسی کامل به همه بخش‌ها</td></tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2>🏪 مدیریت مشتریان</h2>
+            
+            <h3>افزودن مشتری</h3>
+            <ul>
+                <li>نام مشتری (الزامی)</li>
+                <li>شماره تلفن</li>
+                <li>آدرس کامل</li>
+                <li>شهر و منطقه</li>
+                <li>نوع مشتری (خرده/عمده/رستوران)</li>
+            </ul>
+            
+            <h3>ورود دسته‌ای</h3>
+            <p>برای ورود تعداد زیاد مشتری:</p>
+            <ol>
+                <li>فایل نمونه CSV یا JSON را دانلود کنید</li>
+                <li>اطلاعات را در فایل وارد کنید</li>
+                <li>فایل را آپلود کنید</li>
+            </ol>
+            
+            <h3>سابقه خرید</h3>
+            <p>با کلیک روی هر مشتری، ۵ خرید آخر با جزئیات نمایش داده می‌شود.</p>
+        </div>
+        
+        <div class="card">
+            <h2>📦 مدیریت کالاها</h2>
+            
+            <h3>افزودن کالا</h3>
+            <ul>
+                <li>کد کالا</li>
+                <li>نام کالا (الزامی)</li>
+                <li>دسته‌بندی</li>
+                <li>قیمت (ریال)</li>
+                <li>موجودی</li>
+                <li>واحد شمارش</li>
+                <li>امتیاز هر واحد</li>
+            </ul>
+            
+            <h3>ورود دسته‌ای</h3>
+            <p>مشابه مشتریان، امکان ورود دسته‌ای کالاها با فایل CSV یا JSON وجود دارد.</p>
+            
+            <div class="tip">💡 ۵۳ کالای واقعی زمزم و بهنوش از قبل در سیستم وارد شده است.</div>
+        </div>
+        
+        <div class="card">
+            <h2>📦 سفارشات آماده ارسال</h2>
+            <p>مدیریت سفارشات ثبت شده:</p>
+            
+            <h3>عملیات</h3>
+            <ul>
+                <li><strong>تأیید:</strong> سفارش آماده ارسال می‌شود</li>
+                <li><strong>لغو:</strong> سفارش لغو و امتیاز ویزیتور کسر می‌شود</li>
+                <li><strong>واتساپ:</strong> ارسال یک یا چند سفارش به واتساپ</li>
+                <li><strong>چاپ:</strong> چاپ لیست سفارشات با جزئیات کالاها</li>
+            </ul>
+            
+            <div class="warning">⚠️ سفارشات ۱۰ روز اخیر نمایش داده می‌شوند.</div>
+        </div>
+        
+        <div class="card">
+            <h2>🗺️ مسیرها و برنامه هفتگی</h2>
+            
+            <h3>تعریف مسیر</h3>
+            <ol>
+                <li>به صفحه <kbd>مسیرها</kbd> بروید</li>
+                <li>مسیر جدید ایجاد کنید</li>
+                <li>مشتریان را به مسیر اضافه کنید</li>
+            </ol>
+            
+            <h3>برنامه هفتگی</h3>
+            <ol>
+                <li>به صفحه <kbd>برنامه هفتگی</kbd> بروید</li>
+                <li>ویزیتور را انتخاب کنید</li>
+                <li>برای هر روز هفته یک مسیر تعیین کنید</li>
+            </ol>
+        </div>
+        
+        <div class="card">
+            <h2>⭐ سیستم امتیازدهی</h2>
+            
+            <h3>قوانین امتیاز</h3>
+            <table>
+                <tr><th>فعالیت</th><th>امتیاز</th></tr>
+                <tr><td>ثبت ویزیت</td><td>۵ امتیاز</td></tr>
+                <tr><td>ثبت فاکتور</td><td>۱۰ امتیاز + امتیاز کالاها</td></tr>
+                <tr><td>لغو سفارش</td><td>کسر امتیاز</td></tr>
+            </table>
+            
+            <h3>فروشگاه امتیازی</h3>
+            <p>در صفحه <kbd>تنظیمات > فروشگاه امتیازی</kbd> می‌توانید جوایز تعریف کنید.</p>
+        </div>
+        
+        <div class="card">
+            <h2>📊 گزارشات</h2>
+            <ul>
+                <li><strong>گزارش فروش:</strong> فروش روزانه، هفتگی، ماهانه</li>
+                <li><strong>عملکرد تیم:</strong> رتبه‌بندی ویزیتورها</li>
+                <li><strong>پرفروش‌ترین کالاها:</strong> کالاهای پرفروش</li>
+                <li><strong>بهترین مشتریان:</strong> مشتریان با بیشترین خرید</li>
+                <li><strong>لاگ فعالیت:</strong> تاریخچه تمام فعالیت‌ها</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>⚙️ تنظیمات</h2>
+            <ul>
+                <li>نام و اطلاعات شرکت</li>
+                <li>تنظیمات GPS</li>
+                <li>بازه به‌روزرسانی رنگ مشتریان</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🔒 امنیت</h2>
+            <ul>
+                <li>محافظت CSRF در تمام فرم‌ها</li>
+                <li>محدودیت تلاش ورود ناموفق</li>
+                <li>رمزنگاری رمز عبور</li>
+                <li>Session امن</li>
+            </ul>
+            
+            <div class="danger">⚠️ رمز عبور پیش‌فرض admin را حتماً تغییر دهید!</div>
+        </div>
+        
+        <div class="card">
+            <h2>💾 پشتیبان‌گیری</h2>
+            <p>توصیه می‌شود به صورت منظم از دیتابیس پشتیبان تهیه کنید:</p>
+            <pre style="background: var(--bg); padding: 1rem; border-radius: 8px; overflow-x: auto;">
+mysqldump -u root -p pakhsh_db > backup.sql
+            </pre>
+        </div>
+        
+        <div class="card">
+            <h2>📞 پشتیبانی فنی</h2>
+            <p>در صورت بروز مشکل:</p>
+            <ol>
+                <li>ابتدا صفحه را رفرش کنید</li>
+                <li>کش مرورگر را پاک کنید</li>
+                <li>لاگ فعالیت‌ها را بررسی کنید</li>
+                <li>با توسعه‌دهنده تماس بگیرید</li>
+            </ol>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+            📧 سیستم مدیریت توزیع پخش برادران ۳<br>
+            نسخه ۱۰ - آذر ۱۴۰۳
+        </p>
+    </div>
+</body>
+</html>

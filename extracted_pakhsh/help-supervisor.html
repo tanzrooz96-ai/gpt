@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای سوپروایزر - پخش برادران ۳</title>
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-light: #ede9fe;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; padding: 2rem; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        h1 { text-align: center; color: var(--primary); margin-bottom: 2rem; font-size: 1.8rem; }
+        h2 { color: var(--primary); margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary-light); font-size: 1.3rem; }
+        h3 { color: var(--text); margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
+        
+        .card { background: var(--bg-card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        
+        .tip { background: var(--primary-light); border-right: 4px solid var(--primary); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .warning { background: #fef3c7; border-right: 4px solid var(--warning); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .success { background: #dcfce7; border-right: 4px solid var(--success); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        
+        ul, ol { padding-right: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.5rem 0; }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .feature-item { background: var(--bg); padding: 1rem; border-radius: 8px; text-align: center; }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { border: 1px solid var(--border); padding: 0.75rem; text-align: right; }
+        th { background: var(--bg); }
+        
+        kbd { background: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border); font-family: inherit; }
+        
+        @media (max-width: 640px) { body { padding: 1rem; } h1 { font-size: 1.4rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 راهنمای جامع سوپروایزر</h1>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">سیستم مدیریت توزیع پخش برادران ۳ - نسخه ۱۰</p>
+        
+        <div class="card">
+            <h2>🎯 پنل نظارت سوپروایزر</h2>
+            <p>پنل اختصاصی سوپروایزر برای نظارت بر عملکرد تیم فروش:</p>
+            
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon">👥</div><strong>ویزیت امروز</strong><p>تعداد کل ویزیت‌ها</p></div>
+                <div class="feature-item"><div class="feature-icon">📄</div><strong>فاکتور امروز</strong><p>تعداد کل فاکتورها</p></div>
+                <div class="feature-item"><div class="feature-icon">📦</div><strong>بسته فروخته</strong><p>مجموع بسته‌ها</p></div>
+                <div class="feature-item"><div class="feature-icon">💰</div><strong>فروش امروز</strong><p>مجموع فروش ریالی</p></div>
+            </div>
+            
+            <h3>📈 عملکرد ویزیتورها</h3>
+            <p>برای هر ویزیتور نمایش داده می‌شود:</p>
+            <ul>
+                <li>تعداد ویزیت امروز</li>
+                <li>تعداد فاکتور امروز</li>
+                <li>تعداد بسته فروخته</li>
+                <li>مقایسه با دیروز (درصد رشد یا کاهش)</li>
+            </ul>
+            
+            <h3>🔔 امکانات</h3>
+            <ul>
+                <li><strong>ارسال پیام:</strong> ارسال پیام مستقیم به هر ویزیتور</li>
+                <li><strong>مشاهده فاکتورها:</strong> لیست فاکتورهای هر ویزیتور</li>
+                <li><strong>لاگ فعالیت:</strong> تاریخچه فعالیت‌های هر ویزیتور</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>📦 سفارشات آماده ارسال</h2>
+            <p>مدیریت کامل سفارشات ثبت شده توسط ویزیتورها:</p>
+            
+            <h3>وضعیت سفارشات</h3>
+            <table>
+                <tr><th>وضعیت</th><th>توضیح</th><th>عملیات</th></tr>
+                <tr><td>🟡 در انتظار</td><td>سفارش جدید ثبت شده</td><td>تأیید یا لغو</td></tr>
+                <tr><td>🟢 تأیید شده</td><td>آماده ارسال به مشتری</td><td>چاپ / واتساپ</td></tr>
+                <tr><td>🔴 لغو شده</td><td>سفارش لغو شده</td><td>امتیاز کسر می‌شود</td></tr>
+            </table>
+            
+            <h3>امکانات</h3>
+            <ul>
+                <li><strong>فیلتر:</strong> نمایش سفارشات بر اساس وضعیت</li>
+                <li><strong>جزئیات:</strong> مشاهده کامل کالاها و قیمت‌ها</li>
+                <li><strong>واتساپ:</strong> ارسال یک یا چند سفارش به واتساپ</li>
+                <li><strong>چاپ:</strong> چاپ لیست سفارشات با جزئیات کالاها</li>
+            </ul>
+            
+            <div class="warning">⚠️ با لغو سفارش، امتیاز مربوطه از ویزیتور کسر می‌شود.</div>
+        </div>
+        
+        <div class="card">
+            <h2>👥 مشتریان</h2>
+            <p>مدیریت و مشاهده اطلاعات مشتریان:</p>
+            <ul>
+                <li>جستجو بر اساس نام، تلفن، آدرس</li>
+                <li>فیلتر بر اساس شهر و منطقه</li>
+                <li>مشاهده رنگ‌بندی مشتریان</li>
+                <li>سابقه ۵ خرید آخر هر مشتری</li>
+            </ul>
+            
+            <h3>🎨 رنگ‌بندی مشتریان</h3>
+            <table>
+                <tr><th>رنگ</th><th>وضعیت</th><th>توضیح</th></tr>
+                <tr><td>🟢 سبز</td><td>فعال</td><td>خرید در ۷ روز اخیر</td></tr>
+                <tr><td>🟡 زرد</td><td>متوسط</td><td>خرید در ۱۴ روز اخیر</td></tr>
+                <tr><td>🔴 قرمز</td><td>غیرفعال</td><td>بیش از ۱۴ روز بدون خرید</td></tr>
+                <tr><td>⚪ خاکستری</td><td>جدید</td><td>بدون سابقه خرید</td></tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2>📊 گزارشات</h2>
+            <p>گزارش‌های متنوع برای تحلیل عملکرد:</p>
+            
+            <h3>عملکرد تیم</h3>
+            <ul>
+                <li>رتبه‌بندی ویزیتورها بر اساس فروش</li>
+                <li>مقایسه عملکرد روزانه/هفتگی/ماهانه</li>
+                <li>نمودار روند فروش</li>
+            </ul>
+            
+            <h3>گزارشات کلی</h3>
+            <ul>
+                <li>فروش روزانه و ماهانه</li>
+                <li>پرفروش‌ترین کالاها</li>
+                <li>بهترین مشتریان</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>📋 فاکتورها</h2>
+            <ul>
+                <li>مشاهده تمام فاکتورهای ثبت شده</li>
+                <li>فیلتر بر اساس ویزیتور، تاریخ، مشتری</li>
+                <li>کلیک روی هر فاکتور برای مشاهده جزئیات</li>
+                <li>ارسال هر فاکتور به واتساپ</li>
+            </ul>
+            
+            <div class="tip">💡 با کلیک روی هر ردیف فاکتور، جزئیات کامل شامل لیست کالاها نمایش داده می‌شود.</div>
+        </div>
+        
+        <div class="card">
+            <h2>🔔 اعلان‌ها</h2>
+            <p>ارسال پیام و اعلان به ویزیتورها:</p>
+            <ul>
+                <li>ارسال پیام مستقیم از پنل نظارت</li>
+                <li>مشاهده اعلان‌های دریافتی</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>📤 ارسال به واتساپ</h2>
+            <p>امکان ارسال اطلاعات به واتساپ:</p>
+            <ul>
+                <li>ارسال یک سفارش</li>
+                <li>ارسال چند سفارش انتخابی</li>
+                <li>محتوا شامل: اطلاعات مشتری + لیست کالاها + ویزیتور</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🖨️ چاپ سفارشات</h2>
+            <p>چاپ لیست سفارشات با گزینه‌های مختلف:</p>
+            <ul>
+                <li>چاپ همه سفارشات</li>
+                <li>چاپ سفارشات در انتظار</li>
+                <li>چاپ سفارشات تأیید شده</li>
+                <li>چاپ سفارشات انتخابی</li>
+            </ul>
+            <p>خروجی چاپ شامل جزئیات کامل کالاها و تعداد می‌باشد.</p>
+        </div>
+        
+        <div class="card">
+            <h2>❓ نکات مهم</h2>
+            <ul>
+                <li>روزانه عملکرد ویزیتورها را بررسی کنید</li>
+                <li>سفارشات در انتظار را به موقع تأیید یا لغو کنید</li>
+                <li>مشتریان قرمز را پیگیری کنید</li>
+                <li>در صورت مشکل با مدیر سیستم تماس بگیرید</li>
+            </ul>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">📞 پشتیبانی: با مدیر سیستم تماس بگیرید</p>
+    </div>
+</body>
+</html>

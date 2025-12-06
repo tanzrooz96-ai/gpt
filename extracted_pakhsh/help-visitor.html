@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای ویزیتور - پخش برادران ۳</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #e0f2fe;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 2rem;
+        }
+        
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        h1 { text-align: center; color: var(--primary); margin-bottom: 2rem; font-size: 1.8rem; }
+        h2 { color: var(--primary); margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary-light); font-size: 1.3rem; }
+        h3 { color: var(--text); margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
+        
+        .card { background: var(--bg-card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        
+        .step { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+        .step-num { width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        
+        .tip { background: var(--primary-light); border-right: 4px solid var(--primary); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .warning { background: #fef3c7; border-right: 4px solid var(--warning); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .success { background: #dcfce7; border-right: 4px solid var(--success); padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        
+        ul, ol { padding-right: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.5rem 0; }
+        
+        .color-badge { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .feature-item { background: var(--bg); padding: 1rem; border-radius: 8px; text-align: center; }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        
+        kbd { background: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border); font-family: inherit; }
+        
+        @media (max-width: 640px) { body { padding: 1rem; } h1 { font-size: 1.4rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 راهنمای جامع ویزیتور</h1>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">سیستم مدیریت توزیع پخش برادران ۳ - نسخه ۱۰</p>
+        
+        <div class="card">
+            <h2>🏠 داشبورد</h2>
+            <p>داشبورد صفحه اصلی شماست که خلاصه‌ای از عملکرد روزانه را نشان می‌دهد:</p>
+            <div class="features-grid">
+                <div class="feature-item"><div class="feature-icon">⭐</div><strong>امتیازات</strong><p>امتیاز کل شما</p></div>
+                <div class="feature-item"><div class="feature-icon">👥</div><strong>ویزیت‌ها</strong><p>تعداد ویزیت امروز</p></div>
+                <div class="feature-item"><div class="feature-icon">📦</div><strong>بسته‌ها</strong><p>تعداد بسته فروخته</p></div>
+                <div class="feature-item"><div class="feature-icon">📄</div><strong>فاکتورها</strong><p>تعداد فاکتور امروز</p></div>
+            </div>
+            
+            <h3>📊 گزارش امروز و دیروز</h3>
+            <p>در پایین داشبورد، دو کارت گزارش روزانه وجود دارد:</p>
+            <ul>
+                <li><strong>گزارش امروز:</strong> تعداد فاکتور و بسته‌ها + دکمه ارسال به واتساپ</li>
+                <li><strong>گزارش دیروز:</strong> تعداد فاکتور و بسته‌ها + دکمه ارسال به واتساپ</li>
+            </ul>
+            <div class="tip">💡 با کلیک روی دکمه واتساپ، گزارش کامل شامل لیست مشتریان و تعداد بسته‌ها ارسال می‌شود.</div>
+        </div>
+        
+        <div class="card">
+            <h2>👥 مدیریت مشتریان من</h2>
+            <p>در این صفحه می‌توانید تمام مشتریان را مشاهده و مدیریت کنید:</p>
+            
+            <h3>🎨 فیلتر بر اساس رنگ</h3>
+            <ul>
+                <li><span class="color-badge" style="background: #22c55e;"></span> <strong>سبز:</strong> مشتری فعال با خرید منظم</li>
+                <li><span class="color-badge" style="background: #eab308;"></span> <strong>زرد:</strong> مشتری با خرید متوسط</li>
+                <li><span class="color-badge" style="background: #ef4444;"></span> <strong>قرمز:</strong> مشتری غیرفعال</li>
+                <li><span class="color-badge" style="background: #9ca3af;"></span> <strong>خاکستری:</strong> مشتری جدید</li>
+            </ul>
+            
+            <h3>🔍 فیلترها</h3>
+            <ul>
+                <li>جستجو بر اساس نام، تلفن یا آدرس</li>
+                <li>فیلتر بر اساس شهر و منطقه</li>
+            </ul>
+            
+            <h3>📱 امکانات هر مشتری</h3>
+            <ul>
+                <li>مشاهده آمار (تعداد سفارش و بسته کل)</li>
+                <li>دکمه <kbd>ثبت سفارش</kbd> مستقیم</li>
+                <li>دکمه <kbd>تماس</kbd> تلفنی</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🛒 ثبت سفارش جدید</h2>
+            
+            <h3>مرحله ۱: انتخاب مشتری</h3>
+            <div class="step"><div class="step-num">1</div><div>نام مشتری را در کادر جستجو تایپ کنید (حداقل ۲ حرف)</div></div>
+            <div class="step"><div class="step-num">2</div><div>از لیست نتایج، مشتری مورد نظر را انتخاب کنید</div></div>
+            <div class="step"><div class="step-num">3</div><div>روی <kbd>شروع سفارش</kbd> کلیک کنید</div></div>
+            
+            <h3>مرحله ۲: انتخاب کالا</h3>
+            <div class="step"><div class="step-num">4</div><div>کالاها را از لیست انتخاب کنید (با کلیک روی کارت)</div></div>
+            <div class="step"><div class="step-num">5</div><div>تعداد را با دکمه‌های + و - یا ورود دستی تنظیم کنید</div></div>
+            <div class="step"><div class="step-num">6</div><div>برای جستجوی کالا از کادر جستجو استفاده کنید</div></div>
+            
+            <h3>مرحله ۳: ثبت نهایی</h3>
+            <div class="step"><div class="step-num">7</div><div>روی دکمه سبد خرید کلیک کنید (پایین صفحه)</div></div>
+            <div class="step"><div class="step-num">8</div><div>سفارش را بررسی و روی <kbd>پیش‌نمایش</kbd> کلیک کنید</div></div>
+            <div class="step"><div class="step-num">9</div><div>پس از تأیید نهایی، روی <kbd>ثبت فاکتور</kbd> کلیک کنید</div></div>
+            
+            <div class="success">
+                ✅ پس از ثبت موفق، می‌توانید:
+                <ul>
+                    <li>سفارش را به <strong>واتساپ</strong> ارسال کنید (شامل اطلاعات مشتری + لیست کالاها)</li>
+                    <li>سفارش جدید ثبت کنید</li>
+                    <li>لیست فاکتورها را مشاهده کنید</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📋 فاکتورها</h2>
+            <p>تمام فاکتورهای ثبت شده را مشاهده کنید:</p>
+            <ul>
+                <li>کل فاکتورها و بسته‌های فروخته شده</li>
+                <li>فاکتورها و بسته‌های امروز</li>
+                <li>امتیازات کسب شده</li>
+            </ul>
+            <div class="tip">💡 با کلیک روی هر ردیف فاکتور، جزئیات کامل آن را مشاهده کنید و امکان ارسال به واتساپ دارید.</div>
+        </div>
+        
+        <div class="card">
+            <h2>📤 ارسال به واتساپ</h2>
+            <p>محتوای پیام واتساپ شامل:</p>
+            <ul>
+                <li>شماره فاکتور</li>
+                <li>نام و تلفن و آدرس مشتری</li>
+                <li>لیست کالاها با تعداد</li>
+                <li>مجموع بسته‌ها</li>
+                <li>نام و کد ویزیتور</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>⭐ امتیازات و پاداش</h2>
+            <ul>
+                <li>ثبت ویزیت: ۵ امتیاز</li>
+                <li>ثبت فاکتور: ۱۰ امتیاز + امتیاز کالاها</li>
+            </ul>
+            <p>در صفحه <kbd>فروشگاه امتیازی</kbd> امتیازات را با جوایز تبدیل کنید.</p>
+        </div>
+        
+        <div class="card">
+            <h2>❓ نکات مهم</h2>
+            <ul>
+                <li>GPS گوشی باید فعال باشد</li>
+                <li>اینترنت پایدار برای ثبت سفارش ضروری است</li>
+                <li>قبل از ترک مشتری، ویزیت را ثبت کنید</li>
+            </ul>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">📞 در صورت نیاز به راهنمایی با سوپروایزر تماس بگیرید</p>
+    </div>
+</body>
+</html>
