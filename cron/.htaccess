@@ -1,0 +1,4 @@
+# فقط backup.php از طریق آدرس وب قابل فراخوانی است (با توکن محافظت می‌شود)
+<FilesMatch "^(?!backup\.php$).*$">
+  Require all denied
+</FilesMatch>

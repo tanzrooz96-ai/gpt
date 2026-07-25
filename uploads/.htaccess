@@ -1,0 +1,10 @@
+# فقط تصویر — اجرای هیچ اسکریپتی در این پوشه مجاز نیست
+php_flag engine off
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|cgi|pl|py|sh|html?|htaccess)$">
+  Require all denied
+  Deny from all
+</FilesMatch>
+Options -ExecCGI -Indexes
+AddType image/jpeg .jpg .jpeg
+AddType image/png .png
+AddType image/webp .webp

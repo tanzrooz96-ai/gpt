@@ -1,0 +1,16 @@
+# پیکربندی محلی — شامل رمز دیتابیس است
+/config/config.php
+/config/installed.lock
+
+# داده‌های زمان اجرا
+/storage/backups/*
+/storage/logs/*
+/uploads/products/*
+!/storage/**/.gitkeep
+
+# سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

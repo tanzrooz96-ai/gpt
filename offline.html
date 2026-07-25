@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>آفلاین — سامانه پخش</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card center">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 1l22 22"/><path d="M16.7 12.7A6 6 0 0 1 19 14"/>
+        <path d="M5 13a10 10 0 0 1 5.2-2.7"/><path d="M2 8.8a16 16 0 0 1 5-3.2"/>
+        <path d="M14 5.6a16 16 0 0 1 8 3.2"/><path d="M8.5 16.4a6 6 0 0 1 7 0"/>
+        <path d="M12 20h.01"/>
+      </svg>
+    </div>
+    <h1>ارتباط با اینترنت برقرار نیست</h1>
+    <p class="sub">
+      نگران نباشید — کارهایی که ثبت کرده‌اید روی همین دستگاه ذخیره شده‌اند
+      و به‌محض وصل شدن اینترنت، خودکار ارسال می‌شوند.
+    </p>
+    <button class="btn btn-primary btn-block" onclick="location.reload()">تلاش دوباره</button>
+    <p class="sub mt-4" style="margin-bottom:0">
+      صفحه‌هایی که قبلاً باز کرده‌اید، آفلاین هم در دسترس‌اند.
+    </p>
+  </div>
+</div>
+<script>
+// به‌محض برگشتن اینترنت، خودکار به صفحه قبلی برگرد
+window.addEventListener('online', () => location.reload());
+</script>
+</body>
+</html>

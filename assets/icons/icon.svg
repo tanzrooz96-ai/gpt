@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="سامانه پخش">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#121D33"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="113" fill="url(#bg)"/>
+  <!-- وجه بالا -->
+  <path d="M256 123 L389 190 L256 256 L123 190 Z" fill="#F5A623"/>
+  <!-- وجه راست -->
+  <path d="M389 190 L389 305 L256 371 L256 256 Z" fill="#C48214"/>
+  <!-- وجه چپ -->
+  <path d="M123 190 L123 305 L256 371 L256 256 Z" fill="#D4AF37"/>
+  <!-- برچسب فیروزه‌ای -->
+  <rect x="229" y="164" width="54" height="42" rx="6" fill="#2DD4BF"/>
+</svg>
