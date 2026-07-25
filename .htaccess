@@ -1,0 +1,36 @@
+# سیستم پخش — تنظیمات آپاچی (cPanel/شیرد هاستینگ)
+
+# جلوگیری از لیست‌شدن پوشه‌ها
+Options -Indexes
+
+# UTF-8 پیش‌فرض
+AddDefaultCharset UTF-8
+
+# دسترسی مستقیم به پوشه‌های حساس ممنوع
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(config|includes|backups|cron/.*\.log)/ - [F,L]
+</IfModule>
+
+# کش طولانی برای asset های نسخه‌دار
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# فشرده‌سازی
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# هدرهای امنیتی
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "same-origin"
+</IfModule>

@@ -1,0 +1,19 @@
+{
+  "name": "سیستم مدیریت عملیات پخش",
+  "short_name": "پخش",
+  "description": "سیستم عملیاتی شرکت پخش مواد غذایی — ثبت ویزیت، فروش و فاکتور",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./dashboard.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

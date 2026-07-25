@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(sql|gz)$">
+Require all denied
+</FilesMatch>

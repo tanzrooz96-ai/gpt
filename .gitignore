@@ -1,0 +1,5 @@
+config/config.local.php
+config/installed.lock
+backups/*.sql.gz
+uploads/products/*
+!uploads/products/.gitkeep
