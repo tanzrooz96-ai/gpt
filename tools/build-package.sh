@@ -4,7 +4,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NAME="pakhsh-$(date +%Y%m%d).zip"
+# نام ثابت — هر بار ساخت جایگزین قبلی می‌شود تا مخزن با فایل‌های
+# تاریخ‌دارِ تکراری سنگین نشود. تاریخ ساخت داخل build.txt نوشته می‌شود.
+NAME="pakhsh.zip"
 OUT="$ROOT/$NAME"
 
 cd "$ROOT"
@@ -25,6 +27,7 @@ zip -r -q "$OUT" . \
   -x 'tools/build-package.sh'
 
 echo "بسته ساخته شد: $NAME"
+echo "تاریخ ساخت: $(date +%Y-%m-%d\ %H:%M)"
 echo "حجم: $(du -h "$OUT" | cut -f1)"
 echo ""
 echo "برای نصب: محتویات را در public_html آپلود کنید و به /install/ بروید."
