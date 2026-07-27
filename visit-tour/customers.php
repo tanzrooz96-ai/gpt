@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st->execute([$name, $phone ?: null, $address ?: null, $lat, $lng, now()]);
             $cid = (int)db()->lastInsertId();
             if ($tourId > 0) {
-                db()->prepare('INSERT OR IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$tourId, $cid]);
+                db()->prepare('INSERT IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$tourId, $cid]);
             }
             log_activity('customer_add', 'افزودن مشتری: ' . $name);
             flash_set('ok', 'مشتری «' . $name . '» ثبت شد.');
@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st = db()->prepare('UPDATE customers SET name=?, phone=?, address=?, lat=?, lng=? WHERE id=?');
             $st->execute([$name, $phone ?: null, $address ?: null, $lat, $lng, $id]);
             if ($tourId > 0) {
-                db()->prepare('INSERT OR IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$tourId, $id]);
+                db()->prepare('INSERT IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$tourId, $id]);
             }
             log_activity('customer_edit', 'ویرایش مشتری: ' . $name);
             flash_set('ok', 'اطلاعات مشتری به‌روزرسانی شد.');

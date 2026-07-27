@@ -1,5 +1,34 @@
 /* ============ سیستم مدیریت تور ویزیت ============ */
 
+/* ---------- تم روز / شب ---------- */
+var THEME_MODES = ['auto', 'light', 'dark'];
+var THEME_ICONS = { auto: '🌓', light: '☀️', dark: '🌙' };
+var THEME_LABELS = { auto: 'تم: خودکار (طبق تنظیم گوشی)', light: 'تم: روز', dark: 'تم: شب' };
+
+function getTheme() {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    return THEME_MODES.indexOf(t) >= 0 ? t : 'auto';
+}
+
+function applyTheme() {
+    var t = getTheme();
+    document.documentElement.setAttribute('data-theme', t);
+    var btn = document.getElementById('theme-btn');
+    if (btn) {
+        btn.textContent = THEME_ICONS[t];
+        btn.title = THEME_LABELS[t] + ' — برای تغییر کلیک کنید';
+    }
+}
+
+function cycleTheme() {
+    var next = THEME_MODES[(THEME_MODES.indexOf(getTheme()) + 1) % THEME_MODES.length];
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    applyTheme();
+}
+
+applyTheme();
+
 /* ---------- ثبت لوکیشن (صفحه مشتریان) ---------- */
 function captureLocation() {
     var status = document.getElementById('geo-status');

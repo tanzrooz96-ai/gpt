@@ -1,106 +1,35 @@
 <?php
 /**
  * سیستم مدیریت تور ویزیت - هسته مرکزی
- * دیتابیس: SQLite (بدون نیاز به تنظیمات - فایل دیتابیس خودکار ساخته می‌شود)
+ * دیتابیس: MySQL / MariaDB (تنظیمات از طریق صفحه install.php ساخته می‌شود)
  */
 
 session_start();
 date_default_timezone_set('Asia/Tehran');
 
 define('APP_NAME', 'مدیریت تور ویزیت');
-define('DB_PATH', __DIR__ . '/data/app.sqlite');
+define('DB_CONFIG', __DIR__ . '/config/db.php');
+
+/* اگر هنوز نصب نشده، برو به صفحه نصب */
+if (!file_exists(DB_CONFIG) && !defined('INSTALL_MODE')) {
+    header('Location: install.php');
+    exit;
+}
 
 /* ---------------------------------- دیتابیس ---------------------------------- */
 
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        $dir = dirname(DB_PATH);
-        if (!is_dir($dir)) {
-            mkdir($dir, 0775, true);
-        }
-        $pdo = new PDO('sqlite:' . DB_PATH);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $pdo->exec('PRAGMA foreign_keys = ON');
-        $pdo->exec('PRAGMA journal_mode = WAL');
-        init_db($pdo);
+        $cfg = require DB_CONFIG;
+        $dsn = 'mysql:host=' . $cfg['host'] . ';port=' . ($cfg['port'] ?? 3306)
+             . ';dbname=' . $cfg['name'] . ';charset=utf8mb4';
+        $pdo = new PDO($dsn, $cfg['user'], $cfg['pass'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
     }
     return $pdo;
-}
-
-function init_db(PDO $pdo): void {
-    $pdo->exec("
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        username TEXT NOT NULL UNIQUE,
-        password TEXT NOT NULL,
-        name TEXT NOT NULL,
-        role TEXT NOT NULL DEFAULT 'visitor', -- admin | visitor
-        active INTEGER NOT NULL DEFAULT 1,
-        last_login TEXT,
-        created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS customers (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        phone TEXT,
-        address TEXT,
-        lat REAL,
-        lng REAL,
-        created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS tours (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        note TEXT,
-        created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS tour_customers (
-        tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
-        customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-        PRIMARY KEY (tour_id, customer_id)
-    );
-    CREATE TABLE IF NOT EXISTS tour_sessions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
-        user_id INTEGER NOT NULL REFERENCES users(id),
-        started_at TEXT NOT NULL,
-        ended_at TEXT
-    );
-    CREATE TABLE IF NOT EXISTS visits (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        session_id INTEGER NOT NULL REFERENCES tour_sessions(id) ON DELETE CASCADE,
-        tour_id INTEGER NOT NULL,
-        customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-        user_id INTEGER NOT NULL,
-        visit_type TEXT NOT NULL,          -- حضوری | تلفنی
-        bought INTEGER NOT NULL,           -- 1 خرید کرد | 0 نخرید
-        packages INTEGER,                  -- تعداد بسته در صورت خرید
-        no_buy_reason TEXT,                -- دلیل نخریدن
-        note TEXT,
-        created_at TEXT NOT NULL,
-        UNIQUE (session_id, customer_id)
-    );
-    CREATE TABLE IF NOT EXISTS activity_log (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER,
-        action TEXT NOT NULL,
-        details TEXT,
-        created_at TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS idx_visits_session ON visits(session_id);
-    CREATE INDEX IF NOT EXISTS idx_visits_tour ON visits(tour_id);
-    CREATE INDEX IF NOT EXISTS idx_sessions_tour ON tour_sessions(tour_id);
-    CREATE INDEX IF NOT EXISTS idx_log_created ON activity_log(created_at);
-    ");
-
-    // کاربر مدیر پیش‌فرض (در اولین اجرا)
-    $count = (int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
-    if ($count === 0) {
-        $st = $pdo->prepare('INSERT INTO users (username, password, name, role, created_at) VALUES (?,?,?,?,?)');
-        $st->execute(['admin', password_hash('admin123', PASSWORD_DEFAULT), 'مدیر سیستم', 'admin', now()]);
-    }
 }
 
 /* ---------------------------------- ابزارها ---------------------------------- */
@@ -237,6 +166,12 @@ function page_head(string $title, string $active = ''): void {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>' . esc($title) . ' | ' . APP_NAME . '</title>
+<script>
+/* اعمال فوری تم قبل از لود CSS تا صفحه فلش نزند */
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t="auto";
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -270,6 +205,7 @@ function page_head(string $title, string $active = ''): void {
             </nav>
         </div></header>';
     }
+    echo '<button type="button" class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="تغییر تم (خودکار / روز / شب)">🌓</button>';
     echo '<main class="container">';
     $f = flash_get();
     if ($f) {

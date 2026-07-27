@@ -95,13 +95,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         db()->prepare('INSERT INTO visits (session_id, tour_id, customer_id, user_id, visit_type, bought, packages, no_buy_reason, note, created_at)
             VALUES (?,?,?,?,?,?,?,?,?,?)
-            ON CONFLICT(session_id, customer_id) DO UPDATE SET
-                visit_type = excluded.visit_type,
-                bought = excluded.bought,
-                packages = excluded.packages,
-                no_buy_reason = excluded.no_buy_reason,
-                note = excluded.note,
-                created_at = excluded.created_at')
+            ON DUPLICATE KEY UPDATE
+                visit_type = VALUES(visit_type),
+                bought = VALUES(bought),
+                packages = VALUES(packages),
+                no_buy_reason = VALUES(no_buy_reason),
+                note = VALUES(note),
+                created_at = VALUES(created_at)')
             ->execute([
                 $session['id'], $tourId, $cid, $me['id'], $visitType, $bought,
                 $bought === 1 ? $packages : null,

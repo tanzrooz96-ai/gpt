@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'add_customer') {
         $cid = (int)$_POST['customer_id'];
-        db()->prepare('INSERT OR IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$id, $cid]);
+        db()->prepare('INSERT IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$id, $cid]);
         log_activity('tour_edit', 'افزودن مشتری به تور «' . $tour['name'] . '»');
         flash_set('ok', 'مشتری به تور اضافه شد.');
         redirect('tour-edit.php?id=' . $id . (isset($_POST['q']) ? '&q=' . urlencode($_POST['q']) : ''));

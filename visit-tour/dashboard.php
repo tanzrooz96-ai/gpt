@@ -24,7 +24,7 @@ $live = $pdo->query("SELECT s.started_at, t.name AS tour_name, u.name AS user_na
 
 /* بهترین تور */
 $best = $pdo->query("SELECT t.name, COUNT(*) v, SUM(v2.bought) b FROM visits v2 JOIN tours t ON t.id = v2.tour_id
-    GROUP BY v2.tour_id HAVING COUNT(*) >= 5 ORDER BY 1.0 * SUM(v2.bought) / COUNT(*) DESC LIMIT 1")->fetch();
+    GROUP BY v2.tour_id, t.name HAVING COUNT(*) >= 5 ORDER BY 1.0 * SUM(v2.bought) / COUNT(*) DESC LIMIT 1")->fetch();
 
 /* فعالیت اخیر */
 $labels = [

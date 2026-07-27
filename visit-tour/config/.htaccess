@@ -1,4 +1,4 @@
-# جلوگیری از دسترسی مستقیم به فایل دیتابیس
+# جلوگیری از دسترسی مستقیم به فایل تنظیمات
 <IfModule mod_authz_core.c>
     Require all denied
 </IfModule>
