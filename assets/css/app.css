@@ -1,7 +1,8 @@
 @charset "UTF-8";
 /* =====================================================================
    سامانه پخش — سیستم طراحی
-   گلس‌مورفیسم تیره روی زمینه سرمه‌ای، تاکید کهربایی/طلایی، تضاد فیروزه‌ای.
+   گلس‌مورفیسم با دو تم: شب (سرمه‌ای تیره) و روز (کاغذ گرم).
+   تاکید کهربایی/طلایی و تضاد فیروزه‌ای در هر دو تم یکسان است.
    موبایل-فرست، RTL کامل، همه دارایی‌ها سلف‌هاست.
    ===================================================================== */
 
@@ -45,11 +46,26 @@
 /* =====================================================================
    ۱. توکن‌ها
    ===================================================================== */
+/* ---------------------------------------------------------------------
+   تم شب (پیش‌فرض) — گلس‌مورفیسم تیره روی سرمه‌ای
+   تم روز در بلوک بعدی با [data-theme="light"] تعریف می‌شود.
+
+   قاعده مهم: رنگ‌های «پُرکننده» (--amber, --teal, ...) در هر دو تم یکی‌اند
+   چون روی پس‌زمینه رنگی خودشان می‌نشینند؛ ولی برای *متن* از نسخه --*-ink
+   استفاده می‌شود که در تم روز تیره‌تر است تا کنتراست حفظ شود.
+   --------------------------------------------------------------------- */
 :root {
+  color-scheme: dark;
+
   /* پس‌زمینه سرمه‌ای خیلی تیره */
   --bg:            #0B1220;
   --bg-elevated:   #0E1729;
   --bg-deep:       #070C16;
+
+  /* هاله‌های محو پس‌زمینه که شیشه رویشان بلر می‌خورد */
+  --glow-1: rgba(245, 166, 35, 0.13);
+  --glow-2: rgba(45, 212, 191, 0.09);
+  --glow-3: rgba(212, 175, 55, 0.07);
 
   /* سطوح شیشه‌ای */
   --glass:         rgba(255, 255, 255, 0.045);
@@ -59,23 +75,59 @@
   --border-strong: rgba(255, 255, 255, 0.17);
   --blur:          16px;
 
+  /* سطوح ویژه */
+  --bar-bg:      rgba(11, 18, 32, 0.72);
+  --nav-bg:      rgba(11, 18, 32, 0.86);
+  --modal-bg:    #0E1729;
+  --sheet-bg:    rgba(14, 23, 41, 0.90);
+  --toast-bg:    rgba(14, 23, 41, 0.96);
+  --scrim:       rgba(4, 8, 16, 0.68);
+  --input-bg:    rgba(0, 0, 0, 0.24);
+  --input-bg-on: rgba(0, 0, 0, 0.34);
+  --sunken-bg:   rgba(0, 0, 0, 0.32);
+  --th-bg:       rgba(0, 0, 0, 0.18);
+  --card-sheen:  rgba(255, 255, 255, 0.22);
+  --track-bg:    rgba(255, 255, 255, 0.14);
+  --scroll-thumb:rgba(255, 255, 255, 0.16);
+  --ring:        rgba(255, 255, 255, 0.28);
+  --placeholder-ink: rgba(255, 255, 255, 0.16);
+
   /* متن — سفید گرم، نه سفید خالص */
   --text:          #F2EDE4;
   --text-muted:    #A8B2C6;
-  --text-faint:    #6D7A92;
+  --text-faint:    #8B99B2;
 
   /* تاکیدها */
   --amber:         #F5A623;
+  --amber-ink:     #F5A623;
   --amber-soft:    rgba(245, 166, 35, 0.14);
   --amber-line:    rgba(245, 166, 35, 0.38);
   --gold:          #D4AF37;
+  --gold-ink:      #D4AF37;
   --gold-soft:     rgba(212, 175, 55, 0.14);
+  --gold-line:     rgba(212, 175, 55, 0.35);
   --teal:          #2DD4BF;
+  --teal-ink:      #2DD4BF;
   --teal-soft:     rgba(45, 212, 191, 0.13);
+  --teal-line:     rgba(45, 212, 191, 0.35);
   --green:         #22C55E;
+  --green-ink:     #22C55E;
   --green-soft:    rgba(34, 197, 94, 0.15);
+  --green-line:    rgba(34, 197, 94, 0.35);
   --red:           #EF4444;
+  --red-ink:       #FF9B9B;
   --red-soft:      rgba(239, 68, 68, 0.14);
+  --red-line:      rgba(239, 68, 68, 0.35);
+
+  /* متن روی دکمه‌های پُررنگ */
+  --alert-ok-ink:   #9DF0BC;
+  --alert-err-ink:  #FFB4B4;
+  --alert-warn-ink: #FFD79A;
+  --alert-info-ink: #96EFE2;
+
+  --on-amber: #21160A;
+  --on-teal:  #062521;
+  --on-green: #04240F;
 
   /* شعاع و سایه */
   --r-sm: 10px;
@@ -93,6 +145,74 @@
   --bar-h: 56px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------
+   تم روز — کاغذ گرم، شیشه‌ی مات سفید، همان هویت کهربایی/طلایی
+   --------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg:            #F5F1E9;
+  --bg-elevated:   #FFFFFF;
+  --bg-deep:       #E7E1D5;
+
+  --glow-1: rgba(245, 166, 35, 0.16);
+  --glow-2: rgba(45, 212, 191, 0.11);
+  --glow-3: rgba(212, 175, 55, 0.10);
+
+  /* شیشه در تم روز = سفیدِ مات روی کاغذ گرم */
+  --glass:         rgba(255, 255, 255, 0.66);
+  --glass-2:       rgba(255, 255, 255, 0.85);
+  --glass-3:       rgba(27, 34, 51, 0.07);
+  --border:        rgba(27, 34, 51, 0.11);
+  --border-strong: rgba(27, 34, 51, 0.22);
+
+  --bar-bg:      rgba(245, 241, 233, 0.82);
+  --nav-bg:      rgba(245, 241, 233, 0.92);
+  --modal-bg:    #FFFFFF;
+  --sheet-bg:    rgba(255, 255, 255, 0.94);
+  --toast-bg:    rgba(255, 255, 255, 0.98);
+  --scrim:       rgba(30, 26, 18, 0.38);
+  --input-bg:    rgba(255, 255, 255, 0.86);
+  --input-bg-on: #FFFFFF;
+  --sunken-bg:   rgba(255, 255, 255, 0.92);
+  --th-bg:       rgba(27, 34, 51, 0.05);
+  --card-sheen:  rgba(255, 255, 255, 0.95);
+  --track-bg:    rgba(27, 34, 51, 0.16);
+  --scroll-thumb:rgba(27, 34, 51, 0.24);
+  --ring:        rgba(255, 255, 255, 0.9);
+  --placeholder-ink: rgba(27, 34, 51, 0.16);
+
+  /* متن — سرمه‌ای گرم، نه سیاه خالص */
+  --text:          #1B2233;
+  --text-muted:    #52607A;
+  --text-faint:    #616E85;
+
+  /* پُرکننده‌ها ثابت می‌مانند، ولی رنگ متن تیره‌تر می‌شود */
+  --amber-ink:     #96590A;
+  --amber-soft:    rgba(245, 166, 35, 0.18);
+  --amber-line:    rgba(214, 138, 12, 0.45);
+  --gold-ink:      #7A6115;
+  --gold-soft:     rgba(212, 175, 55, 0.20);
+  --gold-line:     rgba(154, 124, 30, 0.40);
+  --teal-ink:      #0B7A6E;
+  --teal-soft:     rgba(13, 148, 136, 0.14);
+  --teal-line:     rgba(13, 148, 136, 0.38);
+  --green-ink:     #15803D;
+  --green-soft:    rgba(22, 163, 74, 0.14);
+  --green-line:    rgba(22, 163, 74, 0.38);
+  --red-ink:       #B91C1C;
+  --red-soft:      rgba(220, 38, 38, 0.12);
+  --red-line:      rgba(220, 38, 38, 0.38);
+
+  --alert-ok-ink:   #15803D;
+  --alert-err-ink:  #B91C1C;
+  --alert-warn-ink: #8A5206;
+  --alert-info-ink: #0B6F65;
+
+  --shadow:    0 6px 22px rgba(27, 34, 51, 0.10);
+  --shadow-lg: 0 18px 44px rgba(27, 34, 51, 0.16);
 }
 
 /* =====================================================================
@@ -118,9 +238,9 @@ body {
   text-align: right;
   /* هاله‌های محوِ کهربایی و فیروزه‌ای — چیزی که شیشه رویش بلر می‌خورد */
   background-image:
-    radial-gradient(1100px 620px at 88% -8%,  rgba(245, 166, 35, 0.13), transparent 62%),
-    radial-gradient(880px 520px at 4% 4%,     rgba(45, 212, 191, 0.09), transparent 58%),
-    radial-gradient(760px 640px at 50% 108%,  rgba(212, 175, 55, 0.07), transparent 60%);
+    radial-gradient(1100px 620px at 88% -8%,  var(--glow-1), transparent 62%),
+    radial-gradient(880px 520px at 4% 4%,     var(--glow-2), transparent 58%),
+    radial-gradient(760px 640px at 50% 108%,  var(--glow-3), transparent 60%);
   background-attachment: fixed;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -157,10 +277,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
 :focus:not(:focus-visible) { outline: none; }
 
 /* اسکرول‌بار هماهنگ با تم */
-* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
 *::-webkit-scrollbar { width: 8px; height: 8px; }
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--scroll-thumb);
   border-radius: var(--r-pill);
 }
 *::-webkit-scrollbar-track { background: transparent; }
@@ -191,7 +311,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
   min-height: var(--bar-h);
   padding: var(--sp-2) var(--sp-4);
   padding-top: calc(var(--sp-2) + env(safe-area-inset-top));
-  background: rgba(11, 18, 32, 0.72);
+  background: var(--bar-bg);
   backdrop-filter: blur(var(--blur)) saturate(150%);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
   border-bottom: 1px solid var(--border);
@@ -250,7 +370,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
   align-items: stretch;
   height: calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(11, 18, 32, 0.86);
+  background: var(--nav-bg);
   backdrop-filter: blur(var(--blur)) saturate(160%);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
   border-top: 1px solid var(--border);
@@ -272,7 +392,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
 }
 .bottomnav a svg { width: 22px; height: 22px; }
 .bottomnav a:hover { color: var(--text-muted); text-decoration: none; }
-.bottomnav a.active { color: var(--amber); }
+.bottomnav a.active { color: var(--amber-ink); }
 .bottomnav a.active::before {
   content: '';
   position: absolute;
@@ -283,6 +403,28 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
   border-radius: 0 0 3px 3px;
   background: var(--amber);
   box-shadow: 0 0 14px rgba(245, 166, 35, 0.6);
+}
+
+/* --- کلید تم روز/شب --- */
+.theme-toggle { position: relative; overflow: hidden; }
+/* هر دو آیکون در DOM هستند و فقط یکی دیده می‌شود، تا تعویض بدون
+   درخواست شبکه و بدون پرش انجام شود. */
+.theme-toggle .sun,
+.theme-toggle .moon {
+  transition: transform 0.32s var(--ease), opacity 0.22s var(--ease);
+}
+.theme-toggle .sun  { position: absolute; }
+:root:not([data-theme="light"]) .theme-toggle .sun {
+  transform: rotate(-70deg) scale(0.4); opacity: 0;
+}
+:root:not([data-theme="light"]) .theme-toggle .moon {
+  transform: rotate(0) scale(1); opacity: 1;
+}
+:root[data-theme="light"] .theme-toggle .sun {
+  transform: rotate(0) scale(1); opacity: 1;
+}
+:root[data-theme="light"] .theme-toggle .moon {
+  transform: rotate(70deg) scale(0.4); opacity: 0;
 }
 
 /* =====================================================================
@@ -306,7 +448,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
   inset-inline: 12%;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  background: linear-gradient(90deg, transparent, var(--card-sheen), transparent);
   pointer-events: none;
 }
 .card.flush { padding: 0; overflow: hidden; }
@@ -372,7 +514,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
 .btn-primary {
   background: linear-gradient(180deg, #F7B23F, var(--amber));
   border-color: transparent;
-  color: #21160A;
+  color: var(--on-amber);
   box-shadow: 0 6px 20px rgba(245, 166, 35, 0.3);
 }
 .btn-primary:hover {
@@ -383,11 +525,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
 .btn-teal {
   background: linear-gradient(180deg, #3FE0CC, var(--teal));
   border-color: transparent;
-  color: #062521;
+  color: var(--on-teal);
   box-shadow: 0 6px 20px rgba(45, 212, 191, 0.26);
 }
 
-.btn-danger { background: var(--red-soft); border-color: rgba(239,68,68,0.45); color: #FFB4B4; }
+.btn-danger { background: var(--red-soft); border-color: var(--red-line); color: var(--red-ink); }
 .btn-danger:hover { background: rgba(239, 68, 68, 0.24); }
 
 .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-muted); }
@@ -414,7 +556,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--sp-5) 0; }
 }
 .field .req { color: var(--amber); margin-inline-start: 2px; }
 .hint { font-size: 0.74rem; color: var(--text-faint); margin-top: var(--sp-2); }
-.error-text { font-size: 0.78rem; color: #FFA5A5; margin-top: var(--sp-2); }
+.error-text { font-size: 0.78rem; color: var(--red-ink); margin-top: var(--sp-2); }
 
 /* input:not([type]) لازم است: انتخابگر [type="text"] با ورودیِ بدون ویژگی
    type مطابقت نمی‌کند و آن ورودی کاملاً بی‌استایل و با عرض پیش‌فرض مرورگر
@@ -429,7 +571,7 @@ select, textarea {
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--text);
-  background: rgba(0, 0, 0, 0.24);
+  background: var(--input-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
   transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease),
@@ -441,7 +583,7 @@ textarea { min-height: 92px; resize: vertical; line-height: 1.75; }
 .input:focus, input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--amber);
-  background: rgba(0, 0, 0, 0.34);
+  background: var(--input-bg-on);
   box-shadow: 0 0 0 3px var(--amber-soft);
 }
 ::placeholder { color: var(--text-faint); opacity: 1; }
@@ -453,7 +595,12 @@ select {
   background-size: 18px;
   padding-inline-start: var(--sp-9, 40px);
 }
-select option { background: var(--bg-elevated); color: var(--text); }
+select option { background: var(--modal-bg); color: var(--text); }
+/* متغیر CSS داخل url(data:) قابل استفاده نیست، پس فلش select برای تم روز
+   جداگانه تعریف می‌شود. */
+:root[data-theme="light"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352607A' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
 
 /* ورودی مبلغ */
 input.money-input {
@@ -500,7 +647,7 @@ input.money-input {
 .chip.on {
   background: var(--amber-soft);
   border-color: var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-weight: 600;
 }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
@@ -512,7 +659,7 @@ input.money-input {
   width: 46px; height: 26px;
   flex: 0 0 46px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--track-bg);
   border: 1px solid var(--border-strong);
   position: relative;
   transition: background 0.2s var(--ease);
@@ -551,7 +698,7 @@ table.data th {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-faint);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--th-bg);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -611,12 +758,12 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: 12px;
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-weight: 700;
   font-size: 0.94rem;
 }
-.avatar.teal { background: var(--teal-soft); border-color: rgba(45,212,191,0.35); color: var(--teal); }
-.avatar.gold { background: var(--gold-soft); border-color: rgba(212,175,55,0.35); color: var(--gold); }
+.avatar.teal { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal-ink); }
+.avatar.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
 
 /* =====================================================================
    ۸. برچسب وضعیت
@@ -638,11 +785,11 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: 50%;
   background: currentColor;
 }
-.badge.pending   { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-line); }
-.badge.shipped   { background: var(--teal-soft);  color: var(--teal);  border-color: rgba(45,212,191,0.35); }
-.badge.cancelled { background: var(--red-soft);   color: #FF9B9B;      border-color: rgba(239,68,68,0.35); }
-.badge.gold      { background: var(--gold-soft);  color: var(--gold);  border-color: rgba(212,175,55,0.35); }
-.badge.green     { background: var(--green-soft); color: var(--green); border-color: rgba(34,197,94,0.35); }
+.badge.pending   { background: var(--amber-soft); color: var(--amber-ink); border-color: var(--amber-line); }
+.badge.shipped   { background: var(--teal-soft);  color: var(--teal-ink);  border-color: var(--teal-line); }
+.badge.cancelled { background: var(--red-soft);   color: var(--red-ink);   border-color: var(--red-line); }
+.badge.gold      { background: var(--gold-soft);  color: var(--gold-ink);  border-color: var(--gold-line); }
+.badge.green     { background: var(--green-soft); color: var(--green-ink); border-color: var(--green-line); }
 .badge.muted     { background: var(--glass-2);    color: var(--text-faint); border-color: var(--border); }
 .badge.plain::before { display: none; }
 
@@ -750,7 +897,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   aspect-ratio: 1 / 1;
   width: 100%;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.24);
+  background: var(--sunken-bg);
 }
 /* مرورگرهای قدیمی‌تر که aspect-ratio ندارند */
 @supports not (aspect-ratio: 1 / 1) {
@@ -766,7 +913,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   display: grid;
   place-items: center;
   width: 100%; height: 100%;
-  color: rgba(255, 255, 255, 0.16);
+  color: var(--placeholder-ink);
 }
 .product-img .noimg svg { width: 44%; height: 44%; }
 
@@ -786,7 +933,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 .product-points {
   display: block;
   font-size: 0.66rem;
-  color: var(--gold);
+  color: var(--gold-ink);
   font-weight: 600;
   padding-bottom: var(--sp-2);
 }
@@ -804,11 +951,11 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   padding: 0 7px;
   border-radius: var(--r-pill);
   background: var(--green);
-  color: #04240F;
+  color: var(--on-green);
   font-size: 0.8rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  border: 2px solid rgba(255, 255, 255, 0.28);
+  border: 2px solid var(--ring);
   box-shadow: 0 3px 12px rgba(34, 197, 94, 0.5);
   pointer-events: none;
   transform: scale(0);
@@ -838,7 +985,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: 50%;
   background: rgba(239, 68, 68, 0.94);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.24);
+  border: 2px solid var(--ring);
   cursor: pointer;
   transform: scale(0);
   opacity: 0;
@@ -865,14 +1012,14 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  background: rgba(0, 0, 0, 0.32);
+  background: var(--sunken-bg);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
 }
 .qty-input:focus {
   border-color: var(--green);
   box-shadow: 0 0 0 2px var(--green-soft);
-  background: rgba(0, 0, 0, 0.42);
+  background: var(--input-bg-on);
 }
 /* حذف فلش‌های عدد */
 .qty-input::-webkit-outer-spin-button,
@@ -890,9 +1037,9 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-size: 0.8rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--gold);
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid rgba(212, 175, 55, 0.32);
+  color: var(--gold-ink);
+  background: var(--sunken-bg);
+  border: 1px solid var(--gold-line);
   border-radius: var(--r-sm);
 }
 .price-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
@@ -907,7 +1054,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   z-index: 50;
   margin-top: var(--sp-4);
   padding: var(--sp-3) var(--sp-4);
-  background: rgba(14, 23, 41, 0.9);
+  background: var(--sheet-bg);
   backdrop-filter: blur(var(--blur)) saturate(160%);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
   border: 1px solid var(--border-strong);
@@ -923,7 +1070,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-size: 1.16rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* =====================================================================
@@ -955,7 +1102,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 .step-head .n {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--amber-ink);
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
   border-radius: var(--r-pill);
@@ -974,7 +1121,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   align-items: flex-end;
   justify-content: center;
   padding: 0;
-  background: rgba(4, 8, 16, 0.68);
+  background: var(--scrim);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -986,7 +1133,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg-elevated);
+  background: var(--modal-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg) var(--r-lg) 0 0;
   box-shadow: var(--shadow-lg);
@@ -1043,10 +1190,10 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-size: 0.88rem;
 }
 .alert svg { width: 19px; height: 19px; flex: 0 0 19px; margin-top: 3px; }
-.alert.success { background: var(--green-soft); border-color: rgba(34,197,94,0.32);  color: #9DF0BC; }
-.alert.error   { background: var(--red-soft);   border-color: rgba(239,68,68,0.32);  color: #FFB4B4; }
-.alert.warning { background: var(--amber-soft); border-color: var(--amber-line);     color: #FFD79A; }
-.alert.info    { background: var(--teal-soft);  border-color: rgba(45,212,191,0.3);  color: #96EFE2; }
+.alert.success { background: var(--green-soft); border-color: var(--green-line); color: var(--alert-ok-ink); }
+.alert.error   { background: var(--red-soft);   border-color: var(--red-line);   color: var(--alert-err-ink); }
+.alert.warning { background: var(--amber-soft); border-color: var(--amber-line); color: var(--alert-warn-ink); }
+.alert.info    { background: var(--teal-soft);  border-color: var(--teal-line);  color: var(--alert-info-ink); }
 
 /* توست شناور */
 .toast-host {
@@ -1065,7 +1212,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   max-width: 460px;
   width: 100%;
   padding: var(--sp-3) var(--sp-4);
-  background: rgba(14, 23, 41, 0.96);
+  background: var(--toast-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
   box-shadow: var(--shadow-lg);
@@ -1073,8 +1220,8 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   animation: toast-in 0.24s var(--ease);
   pointer-events: auto;
 }
-.toast.success { border-color: rgba(34, 197, 94, 0.45); }
-.toast.error   { border-color: rgba(239, 68, 68, 0.45); }
+.toast.success { border-color: var(--green-line); }
+.toast.error   { border-color: var(--red-line); }
 .toast.leaving { animation: toast-out 0.2s var(--ease) forwards; }
 @keyframes toast-in  { from { transform: translateY(12px); opacity: 0; } }
 @keyframes toast-out { to   { transform: translateY(8px);  opacity: 0; } }
@@ -1123,7 +1270,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 .pager .current {
   background: var(--amber-soft);
   border-color: var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-weight: 700;
 }
 .pager .gap { border-color: transparent; background: none; }
@@ -1150,7 +1297,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(0, 0, 0, 0.26);
+  background: var(--sunken-bg);
 }
 .search-results:empty { display: none; }
 
@@ -1192,7 +1339,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 .tabbar a.active {
   background: var(--amber-soft);
   border-color: var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-weight: 600;
 }
 
@@ -1233,15 +1380,15 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: 12px;
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 .task-tile .ico svg { width: 21px; height: 21px; }
 .task-tile .t { font-weight: 600; font-size: 0.92rem; line-height: 1.45; }
 .task-tile .d { font-size: 0.72rem; color: var(--text-faint); margin-top: auto; }
 
-.task-tile.t-teal .ico { background: var(--teal-soft); border-color: rgba(45,212,191,0.35); color: var(--teal); }
-.task-tile.t-gold .ico { background: var(--gold-soft); border-color: rgba(212,175,55,0.35); color: var(--gold); }
-.task-tile.t-green .ico { background: var(--green-soft); border-color: rgba(34,197,94,0.35); color: var(--green); }
+.task-tile.t-teal .ico { background: var(--teal-soft); border-color: var(--teal-line); color: var(--teal-ink); }
+.task-tile.t-gold .ico { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+.task-tile.t-green .ico { background: var(--green-soft); border-color: var(--green-line); color: var(--green-ink); }
 
 /* =====================================================================
    ۱۹. نمودار (سلف‌هاست، بدون کتابخانه خارجی)
@@ -1283,9 +1430,9 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-weight: 700;
   color: var(--text-muted);
 }
-.rank-row:nth-child(1) .pos { background: var(--gold-soft); color: var(--gold); }
+.rank-row:nth-child(1) .pos { background: var(--gold-soft); color: var(--gold-ink); }
 .rank-row:nth-child(2) .pos { background: var(--glass-3); color: var(--text); }
-.rank-row:nth-child(3) .pos { background: var(--amber-soft); color: var(--amber); }
+.rank-row:nth-child(3) .pos { background: var(--amber-soft); color: var(--amber-ink); }
 .rank-row .body { flex: 1; min-width: 0; }
 .rank-row .nm {
   display: block;
@@ -1312,7 +1459,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-size: 0.82rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* =====================================================================
@@ -1343,7 +1490,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: 20px;
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 .login-logo svg { width: 32px; height: 32px; }
 .login-card h1 { text-align: center; font-size: 1.16rem; margin-bottom: var(--sp-1); }
@@ -1371,10 +1518,10 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   font-size: 0.78rem;
   font-weight: 600;
   background: var(--amber);
-  color: #21160A;
+  color: var(--on-amber);
 }
 .net-banner.show { display: flex; }
-.net-banner.syncing { background: var(--teal); color: #062521; }
+.net-banner.syncing { background: var(--teal); color: var(--on-teal); }
 .net-banner svg { width: 15px; height: 15px; }
 
 .queue-pill {
@@ -1385,7 +1532,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   border-radius: var(--r-pill);
   background: var(--amber-soft);
   border: 1px solid var(--amber-line);
-  color: var(--amber);
+  color: var(--amber-ink);
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -1414,7 +1561,7 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   padding-top: var(--sp-3);
   font-weight: 800;
   font-size: 1rem;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 .receipt .r-line .lbl { color: var(--text-muted); }
 
@@ -1451,11 +1598,11 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 .small    { font-size: 0.78rem; }
 .xsmall   { font-size: 0.7rem; }
 .bold     { font-weight: 700; }
-.amber    { color: var(--amber); }
-.gold     { color: var(--gold); }
-.teal     { color: var(--teal); }
-.green    { color: var(--green); }
-.red      { color: #FF9B9B; }
+.amber    { color: var(--amber-ink); }
+.gold     { color: var(--gold-ink); }
+.teal     { color: var(--teal-ink); }
+.green    { color: var(--green-ink); }
+.red      { color: var(--red-ink); }
 .nowrap   { white-space: nowrap; }
 .hidden   { display: none !important; }
 .mt-0 { margin-top: 0; }      .mt-2 { margin-top: var(--sp-2); }
@@ -1531,5 +1678,11 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
     --border-strong: rgba(255, 255, 255, 0.42);
     --text-muted: #C6CEDC;
     --text-faint: #96A2B8;
+  }
+  :root[data-theme="light"] {
+    --border: rgba(27, 34, 51, 0.24);
+    --border-strong: rgba(27, 34, 51, 0.42);
+    --text-muted: #39445A;
+    --text-faint: #55617A;
   }
 }

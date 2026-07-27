@@ -809,7 +809,9 @@ function init() {
     if (bar && bar.children.length > STEPS.length) { bar.removeChild(bar.lastElementChild); }
   }
 
-  showStep(1);
+  // viaHistory=true تا در اولین رندر، عنوان مرحله فوکوس نگیرد؛
+  // حلقه فوکوس فقط هنگام جابه‌جایی بین مراحل معنا دارد.
+  showStep(1, true);
 }
 
 if (document.readyState === 'loading') {

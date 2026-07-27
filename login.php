@@ -26,22 +26,30 @@ if (isPost()) {
     $error = $result['error'];
 }
 ?><!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="<?= e(currentTheme()) ?>">
 <head>
 <meta charset="utf-8">
 <title>ورود — <?= e(App::get('company_name', 'سامانه پخش')) ?></title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1220">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="<?= e(themeColor()) ?>" id="metaThemeColor">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="<?= e(url('manifest.php')) ?>">
 <link rel="icon" href="<?= e(asset('icons/icon.svg')) ?>" type="image/svg+xml">
+<?= themeBootScript() ?>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body>
 <div class="login-page">
-  <form class="login-card" method="post" autocomplete="on">
+  <form class="login-card" method="post" autocomplete="on" style="position:relative">
     <?= Csrf::field() ?>
     <input type="hidden" name="next" value="<?= e($next) ?>">
+
+    <button type="button" class="icon-btn theme-toggle" id="themeToggle"
+            aria-label="تغییر تم روز و شب" title="تغییر تم روز و شب"
+            style="position:absolute;top:16px;inset-inline-end:16px">
+      <span class="sun"><?= icon('sun') ?></span>
+      <span class="moon"><?= icon('moon') ?></span>
+    </button>
 
     <div class="login-logo"><?= icon('truck') ?></div>
     <h1><?= e(App::get('company_name', 'سامانه پخش')) ?></h1>
@@ -69,5 +77,6 @@ if (isPost()) {
     </p>
   </form>
 </div>
+<script src="<?= e(asset('js/app.js')) ?>" defer></script>
 </body>
 </html>

@@ -8,6 +8,34 @@ const Charts = (() => {
 
 const NS = 'http://www.w3.org/2000/svg';
 
+/**
+ * رنگ‌ها از خودِ CSS خوانده می‌شوند تا نمودارها با تم روز/شب هماهنگ بمانند.
+ * مقدارها هنگام هر رسم تازه خوانده می‌شوند، نه یک‌بار در ابتدا.
+ */
+function cssVar(name, fallback) {
+  try {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function isLight() {
+  return document.documentElement.dataset.theme === 'light';
+}
+
+/** رنگ‌های وابسته به تم — با هر بار رسم دوباره محاسبه می‌شوند */
+function themeColors() {
+  const light = isLight();
+  return {
+    grid: light ? 'rgba(27,34,51,0.09)' : 'rgba(255,255,255,0.08)',
+    axis: light ? 'rgba(27,34,51,0.28)' : 'rgba(255,255,255,0.28)',
+    text: cssVar('--text-muted', light ? '#52607A' : '#A8B2C6'),
+    strong: cssVar('--text', light ? '#1B2233' : '#F2EDE4')
+  };
+}
+
 const COLORS = {
   amber: '#F5A623',
   gold:  '#D4AF37',
@@ -15,9 +43,9 @@ const COLORS = {
   green: '#22C55E',
   red:   '#EF4444',
   blue:  '#6EA8FE',
-  grid:  'rgba(255,255,255,0.08)',
-  axis:  'rgba(255,255,255,0.28)',
-  text:  '#A8B2C6'
+  get grid() { return themeColors().grid; },
+  get axis() { return themeColors().axis; },
+  get text() { return themeColors().text; }
 };
 
 const PALETTE = [COLORS.amber, COLORS.teal, COLORS.gold, COLORS.green,
@@ -82,9 +110,12 @@ function attachTip(host, svg) {
       tip = document.createElement('div');
       tip.style.cssText =
         'position:absolute;pointer-events:none;z-index:5;padding:6px 10px;' +
-        'background:rgba(14,23,41,.97);border:1px solid rgba(255,255,255,.17);' +
+        'background:' + cssVar('--toast-bg', 'rgba(14,23,41,.97)') + ';' +
+        'color:' + cssVar('--text', '#F2EDE4') + ';' +
+        'border:1px solid ' + cssVar('--border-strong', 'rgba(255,255,255,.17)') + ';' +
         'border-radius:9px;font-size:.74rem;white-space:nowrap;' +
-        'box-shadow:0 6px 20px rgba(0,0,0,.5);transform:translate(-50%,-130%)';
+        'box-shadow:' + cssVar('--shadow', '0 6px 20px rgba(0,0,0,.5)') + ';' +
+        'transform:translate(-50%,-130%)';
       host.appendChild(tip);
     }
     tip.textContent = text;
@@ -378,7 +409,7 @@ function donut(host, opts) {
   });
 
   svg.appendChild(el('text', {
-    x: cx, y: cy - 4, fill: '#F2EDE4', 'font-size': 17,
+    x: cx, y: cy - 4, fill: themeColors().strong, 'font-size': 17,
     'font-weight': '800', 'text-anchor': 'middle'
   }, opts.money ? shortNum(total) : fa(total)));
   svg.appendChild(el('text', {
@@ -406,5 +437,36 @@ function donut(host, opts) {
   host.appendChild(box);
 }
 
-return { bar, line, donut, COLORS, PALETTE, fa, shortNum, fullNum };
+/* --- رسم دوباره هنگام تعویض تم --- */
+const drawn = new Map();
+
+function remember(host, kind, opts) {
+  const el = typeof host === 'string' ? document.getElementById(host) : host;
+  if (el) { drawn.set(el, { kind, opts }); }
+}
+
+document.addEventListener('themechange', () => {
+  drawn.forEach((rec, el) => {
+    if (!el.isConnected) { drawn.delete(el); return; }
+    // بدون این، نمودارها با رنگ تم قبلی روی صفحه می‌ماندند
+    if (rec.kind === 'bar')        { bar(el, rec.opts); }
+    else if (rec.kind === 'line')  { line(el, rec.opts); }
+    else if (rec.kind === 'donut') { donut(el, rec.opts); }
+  });
+});
+
+/* پوشش عمومی — رسم را ثبت می‌کند و بعد نسخه اصلی را صدا می‌زند */
+function wrap(kind, fn) {
+  return function (host, opts) {
+    remember(host, kind, opts);
+    return fn(host, opts);
+  };
+}
+
+return {
+  bar:   wrap('bar', bar),
+  line:  wrap('line', line),
+  donut: wrap('donut', donut),
+  COLORS, PALETTE, fa, shortNum, fullNum
+};
 })();

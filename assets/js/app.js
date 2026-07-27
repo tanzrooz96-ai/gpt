@@ -381,6 +381,60 @@ const App = (() => {
   }, true);
 
   // -------------------------------------------------------------------
+  // تم روز / شب
+  // -------------------------------------------------------------------
+  /**
+   * انتخاب کاربر در کوکی نگهداری می‌شود (نه localStorage) تا سرور هم
+   * آن را بخواند و صفحه از همان اول با رنگ درست رندر شود — بدون چشمک.
+   */
+  function setTheme(theme, remember = true) {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    delete root.dataset.themeAuto;
+
+    if (remember) {
+      const base = basePath() || '/';
+      document.cookie = 'theme=' + theme +
+        ';path=' + (base.endsWith('/') ? base : base + '/') +
+        ';max-age=' + (60 * 60 * 24 * 365) + ';samesite=Lax';
+    }
+
+    // نوار وضعیت مرورگر/گوشی هم باید همرنگ شود
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) { meta.setAttribute('content', theme === 'light' ? '#F5F1E9' : '#0B1220'); }
+
+    // نمودارهای رسم‌شده رنگ‌هایشان را از CSS می‌خوانند، پس باید دوباره کشیده شوند
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+  }
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function initTheme() {
+    document.querySelectorAll('#themeToggle, [data-theme-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTheme(currentTheme() === 'light' ? 'dark' : 'light');
+      });
+    });
+
+    // تا وقتی کاربر خودش انتخاب نکرده، تمِ سیستم‌عامل دنبال می‌شود
+    if (document.documentElement.dataset.themeAuto === '1' && window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const follow = (ev) => {
+        if (document.documentElement.dataset.themeAuto !== '1') { return; }
+        const root = document.documentElement;
+        root.dataset.theme = ev.matches ? 'light' : 'dark';
+        root.dataset.themeAuto = '1';
+        document.dispatchEvent(new CustomEvent('themechange',
+          { detail: { theme: root.dataset.theme } }));
+      };
+      if (mq.addEventListener) { mq.addEventListener('change', follow); }
+      else if (mq.addListener) { mq.addListener(follow); }
+    }
+  }
+
+  // -------------------------------------------------------------------
   // ثبت Service Worker
   // -------------------------------------------------------------------
   function registerSW() {
@@ -395,6 +449,7 @@ const App = (() => {
   // راه‌اندازی
   // -------------------------------------------------------------------
   function init() {
+    initTheme();
     guardExit();
     registerSW();
 
@@ -419,6 +474,7 @@ const App = (() => {
   return {
     fa, en, num, money, api, url, csrfToken,
     toast, openModal, closeModal, confirmBox,
-    pushOverlay, popOverlay
+    pushOverlay, popOverlay,
+    setTheme, currentTheme
   };
 })();

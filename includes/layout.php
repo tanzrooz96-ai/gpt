@@ -80,13 +80,13 @@ function layout_header(string $title, array $opts = []): void
 {
     $user = Auth::user();
     ?><!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="<?= e(currentTheme()) ?>">
 <head>
 <meta charset="utf-8">
 <title><?= e($title) ?> — <?= e(App::get('company_name', 'سامانه پخش')) ?></title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1220">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="<?= e(themeColor()) ?>" id="metaThemeColor">
+<meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <!-- توکن CSRF از سشنِ سمت سرور می‌آید و در هیچ storage مرورگر ذخیره نمی‌شود -->
 <meta name="csrf-token" content="<?= e(Csrf::token()) ?>">
@@ -94,6 +94,7 @@ function layout_header(string $title, array $opts = []): void
 <link rel="manifest" href="<?= e(url('manifest.php')) ?>">
 <link rel="icon" href="<?= e(asset('icons/icon.svg')) ?>" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= e(asset('icons/icon-192.png')) ?>">
+<?= themeBootScript() ?>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body>
@@ -119,6 +120,11 @@ function layout_header(string $title, array $opts = []): void
         <?= icon('sync') ?><span id="queueCount">۰</span>
       </span>
       <?= $opts['actions'] ?? '' ?>
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle"
+              aria-label="تغییر تم روز و شب" title="تغییر تم روز و شب">
+        <span class="sun"><?= icon('sun') ?></span>
+        <span class="moon"><?= icon('moon') ?></span>
+      </button>
       <?php if (empty($opts['back'])): ?>
         <a class="icon-btn" href="<?= e(url('profile.php')) ?>" aria-label="پروفایل و خروج"><?= icon('user') ?></a>
       <?php endif; ?>

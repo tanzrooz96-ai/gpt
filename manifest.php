@@ -7,7 +7,8 @@ declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
 
 header('Content-Type: application/manifest+json; charset=utf-8');
-header('Cache-Control: public, max-age=3600');
+// چون به تم کاربر وابسته است، کش عمومی نمی‌شود
+header('Cache-Control: private, max-age=600');
 
 $name  = (string)App::get('company_name', 'سامانه پخش');
 $start = url('index.php');
@@ -22,8 +23,9 @@ echo json_encode([
     'scope'            => url(''),
     'display'          => 'standalone',
     'orientation'      => 'portrait-primary',
-    'background_color' => '#0B1220',
-    'theme_color'      => '#0B1220',
+    // رنگ صفحه شروع و نوار وضعیت با تم انتخابی کاربر هماهنگ می‌شود
+    'background_color' => themeColor(),
+    'theme_color'      => themeColor(),
     'categories'       => ['business', 'productivity'],
     'icons' => [
         ['src' => url('assets/icons/icon.svg'),               'sizes' => 'any',     'type' => 'image/svg+xml'],

@@ -203,11 +203,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $done = $_SESSION['install_done'] ?? null;
 ?><!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>نصب سامانه پخش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+// نصب‌کننده پیش از ساخت config اجرا می‌شود، پس تم را مستقیم از سیستم می‌گیرد.
+(function () {
+  var m = document.cookie.match(/(?:^|;\s*)theme=(light|dark)/);
+  document.documentElement.dataset.theme = m ? m[1]
+    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+       ? 'light' : 'dark');
+})();
+</script>
 <link rel="stylesheet" href="../assets/css/app.css">
 <style>
   .install { max-width: 620px; margin: 0 auto; padding: 24px 16px 60px; }

@@ -31,6 +31,42 @@ function nonceAttr(): string
     return defined('APP_NONCE') ? ' nonce="' . e(APP_NONCE) . '"' : '';
 }
 
+// ---------------------------------------------------------------------
+// تم روز/شب
+// ---------------------------------------------------------------------
+
+/**
+ * تم انتخاب‌شده کاربر از روی کوکی.
+ * چون سمت سرور خوانده می‌شود، صفحه از همان اولین رنگِ درست رندر می‌شود و
+ * پرشِ تم (flash) رخ نمی‌دهد.
+ *
+ * @return string 'light' | 'dark' | 'auto'
+ */
+function currentTheme(): string
+{
+    $t = $_COOKIE['theme'] ?? '';
+    return in_array($t, ['light', 'dark'], true) ? $t : 'auto';
+}
+
+/** رنگ نوار وضعیت مرورگر متناسب با تم */
+function themeColor(): string
+{
+    return currentTheme() === 'light' ? '#F5F1E9' : '#0B1220';
+}
+
+/**
+ * اسکریپت کوچکی که در <head> اجرا می‌شود.
+ * وقتی کاربر تمی انتخاب نکرده (حالت auto)، تمِ سیستم‌عاملش را پیش از
+ * رنگ‌آمیزی صفحه اعمال می‌کند تا چشمک نزند.
+ */
+function themeBootScript(): string
+{
+    return '<script' . nonceAttr() . '>(function(){var r=document.documentElement;'
+        . 'if(r.dataset.theme==="auto"){try{r.dataset.theme='
+        . 'window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";'
+        . 'r.dataset.themeAuto="1";}catch(e){r.dataset.theme="dark";}}})();</script>';
+}
+
 /** آدرس مطلق نسبت به ریشه نصب (base_path را رعایت می‌کند) */
 function url(string $path = ''): string
 {
