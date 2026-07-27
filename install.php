@@ -50,7 +50,10 @@ if (is_file($lock)) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نصب سیستم پخش</title>
-<link rel="stylesheet" href="<?= htmlspecialchars(BASE_URL) ?>/assets/css/app.css">
+<script>
+(function(){try{if(localStorage.getItem('pakhsh_theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="<?= htmlspecialchars(BASE_URL) ?>/assets/css/app.css?v=2">
 </head>
 <body>
 <div class="login-wrap">

@@ -3,18 +3,18 @@
    API هرگز کش نمی‌شود (داده‌ی سشن). */
 'use strict';
 
-var VERSION = 'pakhsh-v1';
+var VERSION = 'pakhsh-v2';
 var SCOPE = self.registration.scope; // مثل https://site.ir/ یا https://site.ir/app/
 
 function u(path) { return new URL(path, SCOPE).href; }
 
 var PRECACHE = [
-  'assets/css/app.css?v=1',
-  'assets/js/jalali.js?v=1',
-  'assets/js/idb.js?v=1',
-  'assets/js/app.js?v=1',
-  'assets/js/invoice.js?v=1',
-  'assets/js/loadout.js?v=1',
+  'assets/css/app.css?v=2',
+  'assets/js/jalali.js?v=2',
+  'assets/js/idb.js?v=2',
+  'assets/js/app.js?v=2',
+  'assets/js/invoice.js?v=2',
+  'assets/js/loadout.js?v=2',
   'assets/fonts/Vazirmatn-Regular.woff2',
   'assets/fonts/Vazirmatn-Medium.woff2',
   'assets/fonts/Vazirmatn-SemiBold.woff2',

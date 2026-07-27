@@ -5,7 +5,7 @@
  */
 require_once __DIR__ . '/jalali.php';
 
-const CHART_COLORS = ['#F5A623', '#2DD4BF', '#D4AF37', '#8B9BD4', '#F87171', '#34D399'];
+const CHART_COLORS = ['var(--amber)', 'var(--teal)', 'var(--gold)', '#8B9BD4', 'var(--red)', 'var(--green)'];
 
 /** کوتاه‌سازی عدد برای محور: ۱.۲م (میلیون) / ۴۵۰ه (هزار) */
 function chart_compact($n): string
@@ -60,8 +60,8 @@ function chart_bars(array $labels, array $series, array $opts = []): string
     for ($g = 0; $g <= 3; $g++) {
         $val = $max * $g / 3;
         $y = $padTop + $plotH - ($plotH * $g / 3);
-        $svg .= '<line x1="0" y1="' . $y . '" x2="' . ($W - $padX) . '" y2="' . $y . '" stroke="rgba(148,170,210,0.12)" stroke-width="1"/>';
-        $svg .= '<text x="' . ($W - $padX + 6) . '" y="' . ($y + 4) . '" fill="#6B7488" font-size="10" font-family="Vazirmatn,sans-serif">' . chart_compact($val) . '</text>';
+        $svg .= '<line x1="0" y1="' . $y . '" x2="' . ($W - $padX) . '" y2="' . $y . '" stroke="var(--line)" stroke-width="1"/>';
+        $svg .= '<text x="' . ($W - $padX + 6) . '" y="' . ($y + 4) . '" fill="var(--text-faint)" font-size="10" font-family="Vazirmatn,sans-serif">' . chart_compact($val) . '</text>';
     }
 
     for ($i = 0; $i < $n; $i++) {
@@ -89,7 +89,7 @@ function chart_bars(array $labels, array $series, array $opts = []): string
                 }
             }
         }
-        $svg .= '<text x="' . $cx . '" y="' . ($H - 8) . '" fill="#A8B0C2" font-size="10" text-anchor="middle" font-family="Vazirmatn,sans-serif">' . h($labels[$i]) . '</text>';
+        $svg .= '<text x="' . $cx . '" y="' . ($H - 8) . '" fill="var(--text-dim)" font-size="10" text-anchor="middle" font-family="Vazirmatn,sans-serif">' . h($labels[$i]) . '</text>';
     }
     $svg .= '</svg>';
 
@@ -115,7 +115,7 @@ function chart_hbars(array $rows, array $opts = []): string
         $max = 1;
     }
     $money = !empty($opts['money']);
-    $color = $opts['color'] ?? '#F5A623';
+    $color = $opts['color'] ?? 'var(--amber)';
 
     $out = '<div>';
     foreach ($rows as $i => $r) {
@@ -126,7 +126,7 @@ function chart_hbars(array $rows, array $opts = []): string
               . '<div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:3px">'
               . '<span>' . h($r[0]) . (isset($r[2]) ? ' <span class="meta">' . h($r[2]) . '</span>' : '') . '</span>'
               . '<span class="num" style="color:' . $c . '">' . $val . '</span></div>'
-              . '<div style="height:8px;border-radius:6px;background:rgba(255,255,255,0.06);overflow:hidden">'
+              . '<div style="height:8px;border-radius:6px;background:var(--soft);overflow:hidden">'
               . '<div style="height:100%;width:' . $pct . '%;border-radius:6px;background:' . $c . '"></div></div></div>';
     }
     return $out . '</div>';

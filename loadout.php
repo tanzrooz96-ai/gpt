@@ -20,5 +20,5 @@ page_header(WORK_TYPES[4]['title'], ['back' => 'dashboard.php', 'nav' => 'home']
   </div>
 </div>
 
-<script src="<?= BASE_URL ?>/assets/js/loadout.js?v=1" defer></script>
+<script src="<?= BASE_URL ?>/assets/js/loadout.js?v=2" defer></script>
 <?php page_footer(); ?>

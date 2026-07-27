@@ -149,6 +149,27 @@
   window.addEventListener('offline', refreshOnline);
   document.addEventListener('DOMContentLoaded', refreshOnline);
 
+  /* ---------- تم روز/شب (سوییچ دستی، ذخیره در دستگاه) ---------- */
+  function applyThemeColor() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) {
+      m.setAttribute('content',
+        document.documentElement.getAttribute('data-theme') === 'light' ? '#EDF0F6' : '#0B1220');
+    }
+  }
+  function toggleTheme() {
+    var root = document.documentElement;
+    var light = root.getAttribute('data-theme') !== 'light';
+    if (light) root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem('pakhsh_theme', light ? 'light' : 'dark'); } catch (e) {}
+    applyThemeColor();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-theme-toggle]')) toggleTheme();
+  });
+  document.addEventListener('DOMContentLoaded', applyThemeColor);
+
   /* ---------- Service Worker ---------- */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

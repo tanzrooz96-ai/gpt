@@ -24,13 +24,16 @@ function page_header(string $title, array $opts = []): void
 <meta name="csrf-token" content="<?= h(csrf_token()) ?>">
 <meta name="base-url" content="<?= h(BASE_URL) ?>">
 <title><?= h($title) ?> | <?= $company ?></title>
+<script>/* اعمال تم ذخیره‌شده قبل از رندر تا فلش نزند */
+(function(){try{if(localStorage.getItem('pakhsh_theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
 <link rel="manifest" href="<?= BASE_URL ?>/manifest.json">
 <link rel="icon" href="<?= BASE_URL ?>/assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= BASE_URL ?>/assets/icons/icon-192.png">
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/app.css?v=1">
-<script src="<?= BASE_URL ?>/assets/js/jalali.js?v=1" defer></script>
-<script src="<?= BASE_URL ?>/assets/js/idb.js?v=1" defer></script>
-<script src="<?= BASE_URL ?>/assets/js/app.js?v=1" defer></script>
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/app.css?v=2">
+<script src="<?= BASE_URL ?>/assets/js/jalali.js?v=2" defer></script>
+<script src="<?= BASE_URL ?>/assets/js/idb.js?v=2" defer></script>
+<script src="<?= BASE_URL ?>/assets/js/app.js?v=2" defer></script>
 </head>
 <body>
 <?php icon_sprite(); ?>
@@ -51,6 +54,10 @@ function page_header(string $title, array $opts = []): void
   <div class="topbar-side topbar-end">
   <?php if ($u): ?>
     <span class="user-chip" title="<?= h(ROLE_FA[$u['role']] ?? '') ?>"><?= h($u['full_name']) ?></span>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="تغییر تم روز/شب">
+      <svg class="ic icon-moon"><use href="#i-moon"/></svg>
+      <svg class="ic icon-sun"><use href="#i-sun"/></svg>
+    </button>
     <a class="icon-btn" href="<?= BASE_URL ?>/logout.php" aria-label="خروج" data-confirm="از حساب خارج می‌شوید؟">
       <svg class="ic"><use href="#i-logout"/></svg>
     </a>
@@ -136,6 +143,8 @@ function icon_sprite(): void
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2.5V7M16 2.5V7"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5.5V11c0 5 3.2 9 8 11 4.8-2 8-6 8-11V5.5z"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 1.8 20.5h20.4zM12 10v4.5M12 17.8v.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
 </svg>
     <?php
 }

@@ -28,7 +28,8 @@
 }
 
 :root {
-  /* پالت */
+  /* پالت — تم تیره (پیش‌فرض) */
+  color-scheme: dark;
   --bg: #0B1220;
   --bg-raise: #101a2e;
   --glass: rgba(20, 32, 56, 0.55);
@@ -38,21 +39,69 @@
   --text-dim: #A8B0C2;
   --text-faint: #6B7488;
   --amber: #F5A623;         /* تاکید گرم اصلی */
+  --amber-deep: #d98d0f;
+  --amber-ink: #201400;     /* متن روی دکمه‌ی کهربایی */
   --amber-soft: rgba(245, 166, 35, 0.14);
   --gold: #D4AF37;          /* مثبت/برجسته */
   --gold-soft: rgba(212, 175, 55, 0.14);
   --teal: #2DD4BF;          /* سرد/ثانویه */
+  --teal-deep: #17a89a;
+  --teal-ink: #012a26;
   --teal-soft: rgba(45, 212, 191, 0.13);
   --green: #34D399;
+  --green-ink: #04251a;
   --green-soft: rgba(52, 211, 153, 0.16);
   --red: #F87171;
   --red-soft: rgba(248, 113, 113, 0.14);
+  --input-bg: rgba(8, 14, 26, 0.6);      /* پس‌زمینه‌ی فیلدها */
+  --soft: rgba(255, 255, 255, 0.06);     /* سطح کم‌رنگ خنثی */
+  --soft-2: rgba(255, 255, 255, 0.03);
+  --line: rgba(148, 170, 210, 0.12);     /* خطوط جداکننده/راهنما */
+  --line-faint: rgba(148, 170, 210, 0.07);
+  --backdrop: rgba(4, 8, 18, 0.6);
   --radius: 16px;
   --radius-sm: 11px;
   --shadow: 0 8px 28px rgba(2, 6, 16, 0.45);
+  --shadow-sm: 0 3px 14px rgba(2, 6, 16, 0.3);
   --topbar-h: 56px;
   --bottombar-h: 62px;
   --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* تم روشن — با data-theme="light" روی <html> (سوییچ دستی) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDF0F6;
+  --bg-raise: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(23, 42, 84, 0.12);
+  --text: #1B2436;
+  --text-dim: #55617A;
+  --text-faint: #8791A5;
+  --amber: #B87908;
+  --amber-deep: #9c6404;
+  --amber-ink: #FFF8EC;
+  --amber-soft: rgba(184, 121, 8, 0.13);
+  --gold: #96781B;
+  --gold-soft: rgba(150, 120, 27, 0.14);
+  --teal: #0E9488;
+  --teal-deep: #0a756c;
+  --teal-ink: #F0FDFB;
+  --teal-soft: rgba(14, 148, 136, 0.12);
+  --green: #0F9D6C;
+  --green-ink: #F0FDF6;
+  --green-soft: rgba(15, 157, 108, 0.13);
+  --red: #D64545;
+  --red-soft: rgba(214, 69, 69, 0.12);
+  --input-bg: #FFFFFF;
+  --soft: rgba(23, 42, 84, 0.06);
+  --soft-2: rgba(23, 42, 84, 0.035);
+  --line: rgba(23, 42, 84, 0.12);
+  --line-faint: rgba(23, 42, 84, 0.07);
+  --backdrop: rgba(25, 35, 60, 0.35);
+  --shadow: 0 8px 28px rgba(30, 45, 80, 0.13);
+  --shadow-sm: 0 3px 14px rgba(30, 45, 80, 0.09);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,6 +122,12 @@ body {
   min-height: 100dvh;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(900px 480px at 85% -10%, rgba(245, 166, 35, 0.10), transparent 60%),
+    radial-gradient(800px 500px at 0% 110%, rgba(14, 148, 136, 0.08), transparent 60%);
 }
 
 /* اعداد مبلغ/تاریخ هم‌عرض تا در لیست‌ها ردیف بمانند */
@@ -202,7 +257,18 @@ a { color: var(--teal); text-decoration: none; }
   color: var(--text-dim);
   cursor: pointer;
 }
-.icon-btn:active { background: rgba(255, 255, 255, 0.06); }
+.icon-btn:active { background: var(--soft); }
+
+/* سوییچ تم: در تم تیره ماه، در تم روشن خورشید */
+.icon-sun { display: none; }
+:root[data-theme="light"] .icon-sun { display: inline-block; }
+:root[data-theme="light"] .icon-moon { display: none; }
+.login-theme-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+}
 
 /* ---------- دکمه‌ها ---------- */
 .btn {
@@ -222,11 +288,11 @@ a { color: var(--teal); text-decoration: none; }
 }
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary { background: linear-gradient(135deg, var(--amber), #d98d0f); color: #201400; }
-.btn-teal { background: linear-gradient(135deg, var(--teal), #17a89a); color: #012a26; }
+.btn-primary { background: linear-gradient(135deg, var(--amber), var(--amber-deep)); color: var(--amber-ink); }
+.btn-teal { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); color: var(--teal-ink); }
 .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--soft);
   color: var(--text);
   border: 1px solid var(--glass-border);
 }
@@ -246,7 +312,7 @@ a { color: var(--teal); text-decoration: none; }
   font-family: inherit;
   font-size: 1rem;
   color: var(--text);
-  background: rgba(8, 14, 26, 0.6);
+  background: var(--input-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   padding: 11px 14px;
@@ -319,7 +385,7 @@ textarea.input { resize: vertical; min-height: 84px; }
   border-radius: var(--radius-sm);
   margin-bottom: 8px;
   color: var(--text);
-  box-shadow: 0 3px 14px rgba(2, 6, 16, 0.3);
+  box-shadow: var(--shadow-sm);
 }
 .list-item .grow { flex: 1; min-width: 0; }
 .list-title { font-weight: 600; font-size: 0.92rem; }
@@ -343,7 +409,7 @@ table.tbl {
 }
 .tbl td {
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(148, 170, 210, 0.07);
+  border-bottom: 1px solid var(--line-faint);
   white-space: nowrap;
 }
 .tbl tr:last-child td { border-bottom: none; }
@@ -362,7 +428,7 @@ table.tbl {
 .badge-sent { background: var(--teal-soft); color: var(--teal); }
 .badge-canceled { background: var(--red-soft); color: var(--red); }
 .badge-gold { background: var(--gold-soft); color: var(--gold); }
-.badge-muted { background: rgba(255,255,255,0.06); color: var(--text-dim); }
+.badge-muted { background: var(--soft); color: var(--text-dim); }
 .badge-green { background: var(--green-soft); color: var(--green); }
 .badge-red { background: var(--red-soft); color: var(--red); }
 
@@ -385,7 +451,7 @@ table.tbl {
   aspect-ratio: 1;
   width: 100%;
   border-radius: var(--radius-sm);
-  background: rgba(8, 14, 26, 0.55);
+  background: var(--input-bg);
   border: 1px solid var(--glass-border);
   object-fit: cover;
   display: block;
@@ -412,7 +478,7 @@ table.tbl {
   padding: 0 6px;
   border-radius: 999px;
   background: var(--green);
-  color: #04251a;
+  color: var(--green-ink);
   font-size: 0.82rem;
   font-weight: 700;
   display: flex;
@@ -450,7 +516,7 @@ table.tbl {
   font-size: 0.85rem;
   text-align: center;
   color: var(--text);
-  background: rgba(8, 14, 26, 0.6);
+  background: var(--input-bg);
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   padding: 5px 4px;
@@ -468,7 +534,7 @@ table.tbl {
   flex: 1;
   height: 4px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--soft);
 }
 .step-dot.done { background: var(--amber); }
 
@@ -489,7 +555,7 @@ table.tbl {
   align-items: center;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(148, 170, 210, 0.08);
+  border-bottom: 1px solid var(--line-faint);
 }
 .line-row:last-child { border-bottom: none; }
 .line-name { flex: 1; font-size: 0.88rem; min-width: 0; }
@@ -510,7 +576,7 @@ table.tbl {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(4, 8, 18, 0.6);
+  background: var(--backdrop);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: flex-end;
@@ -652,7 +718,7 @@ table.tbl {
 
 .seg {
   display: flex;
-  background: rgba(8, 14, 26, 0.55);
+  background: var(--input-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-sm);
   padding: 4px;

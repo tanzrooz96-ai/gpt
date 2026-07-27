@@ -128,7 +128,7 @@ page_header('گزارش‌ها', ['nav' => 'reports']);
 </div>
 <div class="card glass chart-card">
   <h3>امتیاز کارمندان</h3>
-  <?= chart_hbars(array_map(fn($r) => [$r['full_name'], (int) $r['pts']], $rows), ['color' => '#D4AF37']) ?>
+  <?= chart_hbars(array_map(fn($r) => [$r['full_name'], (int) $r['pts']], $rows), ['color' => 'var(--gold)']) ?>
 </div>
 <?php endif; ?>
 
@@ -186,7 +186,7 @@ page_header('گزارش‌ها', ['nav' => 'reports']);
   <h3>لیدربرد امتیاز و پورسانت</h3>
   <?php if (!$rows): ?><p class="hint center">داده‌ای نیست</p><?php endif; ?>
   <?php foreach ($rows as $i => $r): ?>
-  <div class="list-item" style="background:rgba(255,255,255,0.03);box-shadow:none">
+  <div class="list-item" style="background:var(--soft-2);box-shadow:none">
     <span class="badge <?= $i === 0 ? 'badge-gold' : 'badge-muted' ?> num" style="min-width:30px;text-align:center"><?= fa_digits($i + 1) ?></span>
     <div class="grow"><div class="list-title"><?= h($r['full_name']) ?></div></div>
     <div style="text-align:left">
@@ -214,7 +214,7 @@ page_header('گزارش‌ها', ['nav' => 'reports']);
   <?php
     $byQty = $rows;
     usort($byQty, fn($a, $b) => $b['q'] <=> $a['q']);
-    echo chart_hbars(array_map(fn($r) => [$r['product_name'], (int) $r['q']], array_slice($byQty, 0, 20)), ['color' => '#2DD4BF']);
+    echo chart_hbars(array_map(fn($r) => [$r['product_name'], (int) $r['q']], array_slice($byQty, 0, 20)), ['color' => 'var(--teal)']);
   ?>
 </div>
 <?php endif; ?>

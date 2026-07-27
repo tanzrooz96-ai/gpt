@@ -26,5 +26,5 @@ page_header(WORK_TYPES[$type]['title'], ['back' => 'dashboard.php', 'nav' => 'ho
   </div>
 </div>
 
-<script src="<?= BASE_URL ?>/assets/js/invoice.js?v=1" defer></script>
+<script src="<?= BASE_URL ?>/assets/js/invoice.js?v=2" defer></script>
 <?php page_footer(); ?>
