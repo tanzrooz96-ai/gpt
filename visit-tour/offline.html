@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آفلاین | مدیریت تور ویزیت</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="container">
+    <div class="login-wrap">
+        <div class="card login-card center">
+            <div class="login-logo">📡</div>
+            <h1 class="login-title">اینترنت قطع است</h1>
+            <p class="muted">این صفحه هنوز آفلاین ذخیره نشده است. پس از وصل شدن اینترنت دوباره تلاش کنید.</p>
+            <p class="muted small">💡 ویزیت‌هایی که در حالت آفلاین ثبت کرده‌اید از بین نمی‌روند و به‌محض وصل شدن اینترنت خودکار ارسال می‌شوند.</p>
+            <button class="btn btn-primary btn-block" onclick="location.reload()">🔄 تلاش دوباره</button>
+        </div>
+    </div>
+</main>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t='auto';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('online', function(){ location.reload(); });
+</script>
+</body>
+</html>

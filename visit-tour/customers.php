@@ -28,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 db()->prepare('INSERT IGNORE INTO tour_customers (tour_id, customer_id) VALUES (?,?)')->execute([$tourId, $cid]);
             }
             log_activity('customer_add', 'افزودن مشتری: ' . $name);
-            flash_set('ok', 'مشتری «' . $name . '» ثبت شد.');
+            flash_set('ok', 'مشتری «' . $name . '» ثبت شد. مغازه بعدی!');
+            /* تور انتخابی حفظ شود تا ثبت پیاپی مشتریان یک تور سریع باشد */
+            redirect('customers.php' . ($tourId > 0 ? '?tour=' . $tourId : ''));
         } else {
             $id = (int)$_POST['id'];
             $st = db()->prepare('UPDATE customers SET name=?, phone=?, address=?, lat=?, lng=? WHERE id=?');
@@ -62,7 +64,15 @@ if (!empty($_GET['edit'])) {
     $editing = $st->fetch() ?: null;
 }
 
-$tours = db()->query('SELECT id, name FROM tours ORDER BY id DESC')->fetchAll();
+$tours = db()->query('SELECT t.id, t.name, (SELECT COUNT(*) FROM tour_customers tc WHERE tc.tour_id = t.id) AS cnt
+                      FROM tours t ORDER BY t.id DESC')->fetchAll();
+
+/* تور فعال برای ثبت پیاپی مشتریان در محل */
+$activeTourId = (int)($_GET['tour'] ?? 0);
+$activeTour = null;
+foreach ($tours as $t) {
+    if ((int)$t['id'] === $activeTourId) $activeTour = $t;
+}
 
 $q = trim($_GET['q'] ?? '');
 if ($q !== '') {
@@ -96,10 +106,18 @@ page_head('مشتریان', 'customers');
         <input type="hidden" name="action" value="<?= $editing ? 'update' : 'add' ?>">
         <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif; ?>
 
+        <?php if ($activeTour && !$editing): ?>
+            <div class="flash flash-ok">🚗 حالت ثبت در محل — مشتری‌های جدید مستقیم داخل تور
+                «<strong><?= esc($activeTour['name']) ?></strong>» ثبت می‌شوند
+                (تا الان <strong><?= (int)$activeTour['cnt'] ?></strong> مشتری).
+                <a href="customers.php">توقف</a>
+            </div>
+        <?php endif; ?>
+
         <div class="grid-2">
             <div>
                 <label>نام مشتری / مغازه <span class="req">*</span></label>
-                <input type="text" name="name" required value="<?= esc($editing['name'] ?? '') ?>" placeholder="مثلاً: سوپرمارکت رضا">
+                <input type="text" name="name" required value="<?= esc($editing['name'] ?? '') ?>" placeholder="مثلاً: سوپرمارکت رضا" <?= (!$editing && $activeTour) ? 'autofocus' : '' ?>>
             </div>
             <div>
                 <label>تلفن <span class="muted">(اختیاری)</span></label>
@@ -128,10 +146,10 @@ page_head('مشتریان', 'customers');
         <select name="tour_id">
             <option value="0">— بدون تور —</option>
             <?php foreach ($tours as $t): ?>
-                <option value="<?= (int)$t['id'] ?>" <?= (isset($_GET['tour']) && (int)$_GET['tour'] === (int)$t['id']) ? 'selected' : '' ?>><?= esc($t['name']) ?></option>
+                <option value="<?= (int)$t['id'] ?>" <?= $activeTourId === (int)$t['id'] ? 'selected' : '' ?>><?= esc($t['name']) ?> (<?= (int)$t['cnt'] ?> مشتری)</option>
             <?php endforeach; ?>
         </select>
-        <p class="muted small">💡 نکته: تور موردنظر را انتخاب کنید تا هر مشتری جدید مستقیم داخل همان تور ثبت شود.</p>
+        <p class="muted small">💡 نکته: تور را انتخاب کنید تا پس از هر ثبت، فرم برای مغازه بعدیِ همان تور آماده بماند.</p>
         <?php endif; ?>
 
         <div class="form-actions">
@@ -184,4 +202,4 @@ page_head('مشتریان', 'customers');
     </div>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('customers'); ?>

@@ -156,4 +156,4 @@ page_head('کاربران', 'users');
     </div>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('users'); ?>

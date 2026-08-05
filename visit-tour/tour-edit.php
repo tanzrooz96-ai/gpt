@@ -159,4 +159,4 @@ page_head('ویرایش تور', 'tours');
     </div>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('tours'); ?>

@@ -105,4 +105,4 @@ page_head('داشبورد', 'dashboard');
     </div>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('dashboard'); ?>

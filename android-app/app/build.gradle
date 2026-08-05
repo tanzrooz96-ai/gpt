@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.visittour.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.visittour.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('VT_KEYSTORE') ?: 'visittour.keystore')
+            storePassword System.getenv('VT_STORE_PASS') ?: 'visittour'
+            keyAlias System.getenv('VT_KEY_ALIAS') ?: 'visittour'
+            keyPassword System.getenv('VT_KEY_PASS') ?: 'visittour'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // هم‌تراز کردن نسخه‌های kotlin-stdlib که وابستگی‌ها می‌آورند
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}

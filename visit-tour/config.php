@@ -4,7 +4,19 @@
  * دیتابیس: MySQL / MariaDB (تنظیمات از طریق صفحه install.php ساخته می‌شود)
  */
 
-session_start();
+/* نشست طولانی (۳۰ روز) تا ویزیتور وسط کار از حساب خارج نشود */
+if (session_status() === PHP_SESSION_NONE) {
+    $lifetime = 30 * 24 * 3600;
+    @ini_set('session.gc_maxlifetime', (string)$lifetime);
+    session_set_cookie_params([
+        'lifetime' => $lifetime,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure' => !empty($_SERVER['HTTPS']),
+    ]);
+    session_start();
+}
 date_default_timezone_set('Asia/Tehran');
 
 define('APP_NAME', 'مدیریت تور ویزیت');
@@ -166,36 +178,31 @@ function page_head(string $title, string $active = ''): void {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>' . esc($title) . ' | ' . APP_NAME . '</title>
+<meta name="description" content="مدیریت مشتریان، تورهای ویزیت و گزارش عملکرد">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تور ویزیت">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script>
 /* اعمال فوری تم قبل از لود CSS تا صفحه فلش نزند */
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
 if(t!=="light"&&t!=="dark")t="auto";
 document.documentElement.setAttribute("data-theme",t);})();
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>';
     if ($u) {
-        $links = [];
-        if (is_admin()) {
-            $links = [
-                ['dashboard.php', 'داشبورد', 'dashboard'],
-                ['customers.php', 'مشتریان', 'customers'],
-                ['tours.php', 'تورها', 'tours'],
-                ['reports.php', 'گزارش‌ها', 'reports'],
-                ['users.php', 'کاربران', 'users'],
-                ['search.php', 'جستجو', 'search'],
-            ];
-        } else {
-            $links = [
-                ['tours.php', 'تورها', 'tours'],
-                ['search.php', 'جستجو', 'search'],
-            ];
-        }
+        $links = nav_links();
         echo '<header class="topbar"><div class="topbar-in">
             <div class="brand">🚚 ' . APP_NAME . '</div>
-            <nav class="nav">';
+            <nav class="nav nav-top">';
         foreach ($links as $l) {
             $cls = $active === $l[2] ? 'nav-link active' : 'nav-link';
             echo '<a class="' . $cls . '" href="' . $l[0] . '">' . $l[1] . '</a>';
@@ -203,19 +210,53 @@ document.documentElement.setAttribute("data-theme",t);})();
         echo '<a class="nav-link" href="password.php" title="تغییر رمز">🔑 ' . esc($u['name']) . '</a>
               <a class="nav-link logout" href="logout.php">خروج</a>
             </nav>
+            <a class="nav-link nav-mobile-out" href="logout.php" title="خروج">خروج</a>
         </div></header>';
     }
+    echo '<div class="net-banner" id="net-banner" hidden></div>';
     echo '<button type="button" class="theme-btn" id="theme-btn" onclick="cycleTheme()" title="تغییر تم (خودکار / روز / شب)">🌓</button>';
-    echo '<main class="container">';
+    echo '<main class="container' . ($u ? ' has-tabbar' : '') . '">';
     $f = flash_get();
     if ($f) {
         echo '<div class="flash flash-' . esc($f['type']) . '">' . esc($f['msg']) . '</div>';
     }
 }
 
-function page_foot(): void {
-    echo '</main>
-<script src="assets/app.js"></script>
+/** لینک‌های کامل ناوبری بالا (دسکتاپ) بر اساس نقش کاربر */
+function nav_links(): array {
+    if (is_admin()) {
+        return [
+            ['dashboard.php', 'داشبورد', 'dashboard', '📊'],
+            ['customers.php', 'مشتریان', 'customers', '👥'],
+            ['tours.php', 'تورها', 'tours', '🗂'],
+            ['reports.php', 'گزارش‌ها', 'reports', '📈'],
+            ['users.php', 'کاربران', 'users', '🛡'],
+            ['search.php', 'جستجو', 'search', '🔍'],
+        ];
+    }
+    return [
+        ['tours.php', 'تورها', 'tours', '🗂'],
+        ['search.php', 'جستجو', 'search', '🔍'],
+        ['password.php', 'حساب', 'account', '👤'],
+    ];
+}
+
+/** نوار پایین موبایل - حداکثر ۵ آیتم پرکاربرد (کاربران از داشبورد در دسترس است) */
+function tab_links(): array {
+    return array_values(array_filter(nav_links(), fn($l) => $l[2] !== 'users'));
+}
+
+function page_foot(string $active = ''): void {
+    echo '</main>';
+    if (current_user()) {
+        echo '<nav class="tabbar">';
+        foreach (tab_links() as $l) {
+            $cls = $active === $l[2] ? 'tab-item active' : 'tab-item';
+            echo '<a class="' . $cls . '" href="' . $l[0] . '"><span class="tab-ico">' . $l[3] . '</span><span>' . $l[1] . '</span></a>';
+        }
+        echo '</nav>';
+    }
+    echo '<script src="assets/app.js"></script>
 </body>
 </html>';
 }

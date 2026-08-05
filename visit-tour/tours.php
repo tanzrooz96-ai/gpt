@@ -176,4 +176,4 @@ page_head('تورها', 'tours');
 <?php endforeach; ?>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('tours'); ?>

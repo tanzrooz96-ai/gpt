@@ -144,4 +144,4 @@ page_head('تاریخچه تور: ' . $tour['name'], 'tours');
 </div>
 <?php endforeach; ?>
 
-<?php page_foot(); ?>
+<?php page_foot('tours'); ?>

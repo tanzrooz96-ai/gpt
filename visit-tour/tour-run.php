@@ -143,6 +143,17 @@ foreach ($st as $v) {
     $visited[$v['customer_id']] = $v;
 }
 
+/* آخرین نتیجه هر مشتری در اجراهای قبلی همین تور */
+$prev = [];
+$st = db()->prepare('SELECT v.customer_id, v.bought, v.no_buy_reason, v.packages, v.created_at
+    FROM visits v
+    JOIN (SELECT customer_id, MAX(id) mid FROM visits WHERE tour_id = ? AND session_id <> ? GROUP BY customer_id) m
+      ON m.mid = v.id');
+$st->execute([$tourId, $session['id']]);
+foreach ($st as $p) {
+    $prev[$p['customer_id']] = $p;
+}
+
 $total = count($customers);
 $done = count($visited);
 $boughtCount = 0;
@@ -174,10 +185,35 @@ page_head('اجرای تور: ' . $tour['name'], 'tours');
     <div class="stat-tile"><div class="stat-num" id="st-pkg"><?= $pkgSum ?></div><div class="stat-lbl">بسته</div></div>
 </div>
 
+<div class="progress">
+    <div class="progress-fill" id="progress-fill" data-total="<?= $total ?>"
+         style="width: <?= $total > 0 ? round(100 * $done / $total) : 0 ?>%"></div>
+</div>
+
+<div class="filter-bar">
+    <input type="text" id="cust-filter" placeholder="🔍 جستجوی سریع بین مشتریان این تور..." oninput="filterCustomers()">
+    <div class="filter-chips">
+        <button type="button" class="fchip active" onclick="setFilter('all', this)">همه</button>
+        <button type="button" class="fchip" onclick="setFilter('pending', this)">⏳ ویزیت‌نشده</button>
+        <button type="button" class="fchip" onclick="setFilter('bought', this)">✅ خرید</button>
+        <button type="button" class="fchip" onclick="setFilter('nobuy', this)">❌ نخرید</button>
+        <button type="button" class="fchip" onclick="sortByDistance(this)">📍 نزدیک‌ترین</button>
+    </div>
+</div>
+
+<p class="filter-empty" id="filter-empty" style="display:none">مشتری‌ای با این فیلتر پیدا نشد.</p>
+
 <div class="list" id="customer-list">
 <?php foreach ($customers as $c):
     $v = $visited[$c['id']] ?? null;
     $status = $v ? ((int)$v['bought'] === 1 ? 'bought' : 'nobuy') : 'pending';
+    $p = $prev[$c['id']] ?? null;
+    $prevText = '';
+    if ($p) {
+        $prevText = (int)$p['bought'] === 1
+            ? '↩️ دفعه قبل: خرید کرد (' . (int)$p['packages'] . ' بسته) — ' . jdate($p['created_at'], false)
+            : '↩️ دفعه قبل: نخرید (' . $p['no_buy_reason'] . ') — ' . jdate($p['created_at'], false);
+    }
 ?>
     <div class="list-item cust-card <?= $status ?>" id="cust-<?= (int)$c['id'] ?>"
          data-id="<?= (int)$c['id'] ?>"
@@ -186,6 +222,7 @@ page_head('اجرای تور: ' . $tour['name'], 'tours');
          data-address="<?= esc($c['address'] ?? '') ?>"
          data-lat="<?= esc($c['lat'] ?? '') ?>"
          data-lng="<?= esc($c['lng'] ?? '') ?>"
+         data-prev="<?= esc($prevText) ?>"
          data-visit='<?= $v ? esc(json_encode([
              'visit_type' => $v['visit_type'],
              'bought' => (int)$v['bought'],
@@ -200,6 +237,9 @@ page_head('اجرای تور: ' . $tour['name'], 'tours');
                 <?php if ($c['phone']): ?><span class="chip">📞 <?= esc($c['phone']) ?></span><?php endif; ?>
                 <?php if ($c['address']): ?><span class="chip">🏠 <?= esc($c['address']) ?></span><?php endif; ?>
             </div>
+            <?php if ($prevText): ?>
+                <div class="prev-hint <?= (int)$p['bought'] === 1 ? 'ok-text' : 'bad-text' ?>"><?= esc($prevText) ?></div>
+            <?php endif; ?>
         </div>
         <div class="cust-status">
             <?php if ($status === 'bought'): ?>✅<?php elseif ($status === 'nobuy'): ?>❌<?php else: ?>⏳<?php endif; ?>
@@ -217,6 +257,7 @@ page_head('اجرای تور: ' . $tour['name'], 'tours');
         </div>
 
         <div class="vm-contact" id="vm-contact"></div>
+        <div class="vm-prev" id="vm-prev" style="display:none"></div>
 
         <form id="visit-form" onsubmit="return submitVisit(event)">
             <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
@@ -271,4 +312,4 @@ page_head('اجرای تور: ' . $tour['name'], 'tours');
     </div>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('tours'); ?>

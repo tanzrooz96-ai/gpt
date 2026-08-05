@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تور ویزیت</string>
+    <string name="setup_title">تنظیم آدرس سایت</string>
+    <string name="setup_hint">آدرس سایت مدیریت تور ویزیت خود را وارد کنید تا اپ به آن وصل شود.</string>
+    <string name="url_hint">example.com/visit-tour</string>
+    <string name="save_and_open">ذخیره و ورود</string>
+    <string name="setup_note">این آدرس فقط یک‌بار وارد می‌شود و در اپ ذخیره می‌ماند.</string>
+    <string name="bad_url">آدرس واردشده معتبر نیست. نمونه: example.com/visit-tour</string>
+    <string name="location_denied">بدون اجازه دسترسی به موقعیت، ثبت لوکیشن مغازه کار نمی‌کند.</string>
+    <string name="no_app_found">برنامه‌ای برای باز کردن این لینک پیدا نشد.</string>
+    <string name="conn_error_title">خطای اتصال</string>
+    <string name="conn_error_msg">اتصال به سایت برقرار نشد. اینترنت و آدرس سایت را بررسی کنید.</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="change_address">تغییر آدرس</string>
+    <string name="close">بستن</string>
+</resources>

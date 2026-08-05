@@ -121,4 +121,4 @@ page_head('گزارش‌ها', 'reports');
 </div>
 <?php endif; ?>
 
-<?php page_foot(); ?>
+<?php page_foot('reports'); ?>

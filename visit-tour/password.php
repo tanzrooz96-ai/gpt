@@ -51,4 +51,4 @@ page_head('تغییر رمز عبور');
     </form>
 </div>
 
-<?php page_foot(); ?>
+<?php page_foot('account'); ?>

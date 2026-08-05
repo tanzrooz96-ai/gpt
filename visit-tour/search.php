@@ -52,4 +52,4 @@ page_head('جستجوی مشتری', 'search');
 </div>
 <?php endif; ?>
 
-<?php page_foot(); ?>
+<?php page_foot('search'); ?>

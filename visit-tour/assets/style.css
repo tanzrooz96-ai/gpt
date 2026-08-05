@@ -1,4 +1,25 @@
 /* ============ سیستم مدیریت تور ویزیت ============ */
+
+/* فونت محلی - بدون نیاز به اینترنت (مناسب اپ و حالت آفلاین) */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-display: swap;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* ---------- تم روشن (پیش‌فرض) ---------- */
@@ -114,6 +135,8 @@ body {
     font-size: 15px;
     line-height: 1.7;
     transition: background .2s, color .2s;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a { color: var(--primary); text-decoration: none; }
@@ -121,7 +144,7 @@ a { color: var(--primary); text-decoration: none; }
 /* ---------- دکمه تم ---------- */
 .theme-btn {
     position: fixed;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
     left: 16px;
     z-index: 90;
     width: 46px;
@@ -496,3 +519,153 @@ details summary {
 
 code { background: var(--soft); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
 pre { color: var(--text); }
+
+/* ============ بهینه‌سازی موبایل / اپ ============ */
+
+.topbar-in { padding-top: calc(10px + env(safe-area-inset-top)); }
+.nav-mobile-out { display: none; }
+
+/* ---------- نوار پایین (فقط موبایل) ---------- */
+.tabbar { display: none; }
+
+@media (max-width: 760px) {
+    .nav-top { display: none; }
+    .nav-mobile-out { display: inline-block; color: #fca5a5; font-size: 13px; }
+
+    .tabbar {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        z-index: 80;
+        display: flex;
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -2px 10px var(--shadow);
+    }
+    .tab-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        padding: 7px 2px 6px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+    .tab-item.active { color: var(--primary); }
+    .tab-ico { font-size: 19px; line-height: 1.1; }
+
+    .container.has-tabbar { padding-bottom: 78px; }
+    .theme-btn {
+        bottom: calc(70px + env(safe-area-inset-bottom));
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    /* کاشی‌های آمار: چهار ستون در یک ردیف */
+    .run-stats { gap: 7px; padding: 12px; }
+    .stat-tile { min-width: 0; flex: 1 1 60px; padding: 9px 3px; }
+    .stat-num { font-size: 19px; }
+    .stat-lbl { font-size: 11px; }
+
+    /* فیلترها فشرده‌تر */
+    .filter-chips { gap: 5px; }
+    .fchip { padding: 5px 11px; font-size: 12px; }
+
+    /* لمس راحت‌تر روی موبایل */
+    .page-title h1 { font-size: 19px; }
+    .card { padding: 14px; border-radius: 12px; }
+    .btn { padding: 11px 16px; }
+    .list-item { padding: 12px 13px; }
+    input[type=text], input[type=password], input[type=tel], input[type=number], select {
+        font-size: 16px;   /* جلوگیری از زوم خودکار در iOS */
+        padding: 12px 13px;
+    }
+}
+
+/* ---------- نوار وضعیت شبکه / صف آفلاین ---------- */
+.net-banner {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 95;
+    padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--warn);
+}
+.net-banner[hidden] { display: none; }
+.net-banner.syncing { background: var(--teal); }
+.net-banner.offline { background: #64748b; }
+
+/* ---------- فیلتر و جستجوی زنده ---------- */
+.filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    padding: 8px 0;
+    margin-bottom: 8px;
+}
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.fchip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.fchip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.filter-empty { text-align: center; color: var(--muted); padding: 20px 0; }
+
+/* ---------- نوار پیشرفت تور ---------- */
+.progress {
+    height: 9px;
+    background: var(--soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--primary));
+    border-radius: 999px;
+    transition: width .3s ease;
+}
+
+/* ---------- کارت مشتری: در صف ارسال ---------- */
+.cust-card.queued {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    border-style: dashed;
+}
+
+/* برچسب سابقه ویزیت قبلی روی کارت مشتری */
+.prev-hint { font-size: 11.5px; margin-top: 3px; }
+
+/* ---------- مودال: سابقه مشتری ---------- */
+.vm-prev {
+    background: var(--soft2);
+    border-right: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 8px 0 2px;
+}
+
+/* ---------- ردیف دکمه‌های چیدمان ---------- */
+.sort-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dist-badge { font-size: 11.5px; color: var(--teal); font-weight: 700; }
