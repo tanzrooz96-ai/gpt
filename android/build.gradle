@@ -1,0 +1,10 @@
+// پروژه Gradle برای کسانی که می‌خواهند اپ را در Android Studio باز و
+// ویرایش کنند. ساختِ سریعِ بدون اینترنت با android/build-apk.sh انجام
+// می‌شود و به این فایل‌ها نیازی ندارد.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.5.2' }
+}
+allprojects {
+    repositories { google(); mavenCentral() }
+}

@@ -13,7 +13,11 @@ $next  = (string)input('next', '');
 
 if (isPost()) {
     Csrf::verify();
-    $result = Auth::attempt((string)input('username', ''), (string)($_POST['password'] ?? ''));
+    $result = Auth::attempt(
+        (string)input('username', ''),
+        (string)($_POST['password'] ?? ''),
+        !empty($_POST['remember'])
+    );
 
     if ($result['ok']) {
         // مقصد بعدی فقط اگر مسیر داخلی باشد پذیرفته می‌شود (جلوگیری از open redirect)
@@ -70,10 +74,19 @@ if (isPost()) {
       <input id="p" name="password" type="password" required autocomplete="current-password">
     </div>
 
+    <label class="check mb-4" id="rememberBox">
+      <input type="checkbox" name="remember" value="1" checked>
+      <span>مرا به خاطر بسپار</span>
+    </label>
+
     <button class="btn btn-primary btn-block btn-lg" type="submit">ورود</button>
 
     <p class="sub mt-4" style="margin-bottom:0">
       اگر رمز عبور خود را فراموش کرده‌اید با مدیر سیستم تماس بگیرید.
+    </p>
+    <p class="sub xsmall" style="margin-bottom:0">
+      «مرا به خاطر بسپار» تا ۳۰ روز شما را وارد نگه می‌دارد. روی گوشی
+      مشترک آن را بردارید.
     </p>
   </form>
 </div>

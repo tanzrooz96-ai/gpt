@@ -8,7 +8,9 @@
 declare(strict_types=1);
 
 define('APP_ROOT', dirname(__DIR__));
-define('APP_VERSION', '1.0.0');
+define('APP_VERSION', '1.1.0');
+// با هر مهاجرت جدید یک واحد بالا برود
+define('APP_SCHEMA_VERSION', '2');
 define('APP_START', microtime(true));
 
 // --- بارگذاری کلاس‌ها (بدون composer، ترتیب وابستگی رعایت شده) ---
@@ -19,6 +21,7 @@ require APP_ROOT . '/includes/helpers.php';
 require APP_ROOT . '/includes/audit.php';
 require APP_ROOT . '/includes/auth.php';
 require APP_ROOT . '/includes/csrf.php';
+require APP_ROOT . '/includes/migrate.php';
 
 // --- پیکربندی ---
 $configFile = APP_ROOT . '/config/config.php';
@@ -114,6 +117,22 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
         . "style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-" . APP_NONCE . "'; "
         . "font-src 'self'; connect-src 'self'; frame-ancestors 'self'; "
         . "base-uri 'self'; form-action 'self'");
+}
+
+// --- مهاجرت دیتابیس ---
+// خواندن تنظیمات به‌هرحال یک‌بار انجام می‌شود، پس این مقایسه کوئری اضافه
+// ندارد. فقط وقتی نسخه اسکیما عقب باشد مهاجرت‌ها اجرا می‌شوند.
+if (is_file($configFile)) {
+    try {
+        if ((string)App::get('schema_version', '1') !== APP_SCHEMA_VERSION) {
+            $mig = Migrate::run();
+            if (!$mig['errors']) {
+                App::set('schema_version', APP_SCHEMA_VERSION);
+            }
+        }
+    } catch (Throwable $e) {
+        // نبودِ دیتابیس نباید جلوی نمایش صفحه خطا را بگیرد
+    }
 }
 
 // --- سشن ---

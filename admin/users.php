@@ -48,6 +48,7 @@ if (isPost()) {
                 if ($password !== '') {
                     $data['password_hash']  = password_hash($password, PASSWORD_DEFAULT);
                     $data['must_change_pw'] = 1;
+                    Auth::revokeAllRememberTokens($id);
                 }
                 DB::update('users', $data, 'id = ?', [$id]);
                 Audit::log('user_update', 'user', $id, ['name' => $fullName, 'role' => $role]);
@@ -78,6 +79,10 @@ if (isPost()) {
             if ($u) {
                 $new = (int)$u['is_active'] === 1 ? 0 : 1;
                 DB::update('users', ['is_active' => $new, 'updated_at' => $now], 'id = ?', [$id]);
+                if ($new === 0) {
+                    // کاربر غیرفعال نباید با کوکی ماندگار دوباره وارد شود
+                    Auth::revokeAllRememberTokens($id);
+                }
                 Audit::log('user_toggle', 'user', $id, ['name' => $u['full_name'], 'active' => $new]);
                 flash('success', 'کاربر «' . $u['full_name'] . '» ' . ($new ? 'فعال' : 'غیرفعال') . ' شد.');
             }

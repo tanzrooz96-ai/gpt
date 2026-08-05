@@ -38,6 +38,16 @@ if ($last !== '' && strtotime($last) > (time() - 3600 * 20)) {
     exit(0);
 }
 
+// نظافت: توکن‌های ورود منقضی‌شده انباشته نشوند
+try {
+    $gone = DB::run('DELETE FROM auth_tokens WHERE expires_at < NOW()')->rowCount();
+    if ($gone > 0) {
+        echo "توکن ورود منقضی حذف‌شده: {$gone}\n";
+    }
+} catch (Throwable $e) {
+    // جدول ممکن است هنوز ساخته نشده باشد
+}
+
 $result = Backup::create('auto', null);
 
 if ($result['ok']) {

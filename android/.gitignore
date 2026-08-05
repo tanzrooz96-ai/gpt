@@ -1,0 +1,5 @@
+build/
+.gradle/
+local.properties
+# کلید امضا هرگز نباید در مخزن برود
+keystore/

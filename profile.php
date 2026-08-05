@@ -32,8 +32,10 @@ if (isPost()) {
                 'must_change_pw' => 0,
                 'updated_at'     => date('Y-m-d H:i:s'),
             ], 'id = ?', [$me['id']]);
+            // با تغییر رمز، ورودهای ماندگارِ همه دستگاه‌های دیگر باطل می‌شود
+            Auth::revokeAllRememberTokens((int)$me['id']);
             Audit::log('password_changed', 'user', $me['id']);
-            flash('success', 'رمز عبور با موفقیت تغییر کرد.');
+            flash('success', 'رمز عبور تغییر کرد. برای امنیت، ورود خودکار روی همه دستگاه‌ها لغو شد.');
         }
     }
 

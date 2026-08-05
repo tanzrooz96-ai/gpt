@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  بسیاری از هاست‌های اشتراکی هنوز فقط http دارند، پس http مجاز است.
+  اگر سرور شما https دارد (توصیه می‌شود)، همان استفاده می‌شود.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- گواهی‌های نصب‌شده توسط کاربر، برای شبکه‌های داخلی شرکت -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

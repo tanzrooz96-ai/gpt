@@ -91,6 +91,11 @@ final class Auth
         session_start();
 
         self::enforceIdleTimeout();
+
+        // ورود خودکار با کوکی ماندگار — بعد از بسته شدن اپ یا انقضای سشن
+        if (empty($_SESSION['user_id']) && !empty($_COOKIE[self::REMEMBER_COOKIE])) {
+            self::attemptRemembered();
+        }
     }
 
     private static function enforceIdleTimeout(): void
@@ -113,7 +118,7 @@ final class Auth
     // -----------------------------------------------------------------
 
     /** @return array{ok:bool, error?:string} */
-    public static function attempt(string $username, string $password): array
+    public static function attempt(string $username, string $password, bool $remember = false): array
     {
         $username = trim($username);
 
@@ -181,16 +186,186 @@ final class Auth
         self::$loaded = false;
 
         DB::update('users', ['last_login_at' => date('Y-m-d H:i:s')], 'id = ?', [(int)$user['id']]);
+        if ($remember) {
+            self::issueRememberToken((int)$user['id']);
+        }
+
         Audit::loginAttempt($username, true, (int)$user['id']);
-        Audit::log('login', 'user', (int)$user['id']);
+        Audit::log('login', 'user', (int)$user['id'], ['remember' => $remember]);
 
         return ['ok' => true];
+    }
+
+    // -----------------------------------------------------------------
+    // ورود ماندگار («مرا به خاطر بسپار») — برای استفاده روزمره در اپ
+    // -----------------------------------------------------------------
+
+    private const REMEMBER_COOKIE = 'pakhsh_remember';
+    private const REMEMBER_DAYS   = 30;
+
+    /**
+     * ساخت توکن ماندگار.
+     *
+     * الگوی selector/validator: بخش اول کوکی برای پیدا کردن ردیف است و
+     * بخش دوم فقط به‌صورت hash ذخیره می‌شود. اگر دیتابیس لو برود، مهاجم
+     * نمی‌تواند با محتوای جدول وارد شود.
+     */
+    private static function issueRememberToken(int $userId): void
+    {
+        $selector  = bin2hex(random_bytes(16));
+        $validator = bin2hex(random_bytes(32));
+
+        try {
+            DB::insert('auth_tokens', [
+                'user_id'        => $userId,
+                'selector'       => $selector,
+                'validator_hash' => hash('sha256', $validator),
+                'expires_at'     => date('Y-m-d H:i:s', time() + self::REMEMBER_DAYS * 86400),
+                'user_agent'     => userAgent(),
+                'ip'             => clientIp(),
+                'created_at'     => date('Y-m-d H:i:s'),
+            ]);
+        } catch (Throwable $e) {
+            // اگر جدول هنوز ساخته نشده، ورود عادی باید همچنان کار کند
+            Audit::error('remember', $e->getMessage());
+            return;
+        }
+
+        self::setRememberCookie($selector . ':' . $validator, time() + self::REMEMBER_DAYS * 86400);
+    }
+
+    private static function setRememberCookie(string $value, int $expires): void
+    {
+        $p = session_get_cookie_params();
+        setcookie(self::REMEMBER_COOKIE, $value, [
+            'expires'  => $expires,
+            'path'     => $p['path'],
+            'domain'   => $p['domain'],
+            'secure'   => $p['secure'],
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
+    /**
+     * تلاش برای ورود خودکار با کوکی ماندگار.
+     * توکن پس از هر بار استفاده چرخانده می‌شود تا دزدیدن کوکی قابل
+     * تشخیص و کوتاه‌مدت بماند.
+     */
+    public static function attemptRemembered(): bool
+    {
+        $raw = (string)($_COOKIE[self::REMEMBER_COOKIE] ?? '');
+        if ($raw === '' || !str_contains($raw, ':')) {
+            return false;
+        }
+
+        [$selector, $validator] = explode(':', $raw, 2);
+        if (!preg_match('/^[a-f0-9]{32}$/', $selector) || !preg_match('/^[a-f0-9]{64}$/', $validator)) {
+            self::forgetRemember();
+            return false;
+        }
+
+        try {
+            $row = DB::one(
+                'SELECT t.id, t.user_id, t.validator_hash, t.expires_at,
+                        u.username, u.full_name, u.role, u.is_active
+                 FROM auth_tokens t
+                 JOIN users u ON u.id = t.user_id
+                 WHERE t.selector = ? LIMIT 1',
+                [$selector]
+            );
+        } catch (Throwable $e) {
+            return false;
+        }
+
+        if (!$row) {
+            self::forgetRemember();
+            return false;
+        }
+
+        if (strtotime((string)$row['expires_at']) < time() || (int)$row['is_active'] !== 1) {
+            DB::run('DELETE FROM auth_tokens WHERE id = ?', [(int)$row['id']]);
+            self::forgetRemember();
+            return false;
+        }
+
+        if (!hash_equals((string)$row['validator_hash'], hash('sha256', $validator))) {
+            // کوکی جعلی یا قدیمی — همه توکن‌های این کاربر باطل می‌شوند
+            DB::run('DELETE FROM auth_tokens WHERE user_id = ?', [(int)$row['user_id']]);
+            self::forgetRemember();
+            Audit::loginAttempt((string)$row['username'], false, (int)$row['user_id'], 'bad_remember');
+            return false;
+        }
+
+        // ورود موفق — سشن تازه و توکن چرخانده‌شده
+        session_regenerate_id(true);
+        Csrf::rotate();
+
+        $_SESSION['user_id']       = (int)$row['user_id'];
+        $_SESSION['role']          = $row['role'];
+        $_SESSION['full_name']     = $row['full_name'];
+        $_SESSION['username']      = $row['username'];
+        $_SESSION['last_activity'] = time();
+
+        self::$user   = null;
+        self::$loaded = false;
+
+        $newValidator = bin2hex(random_bytes(32));
+        DB::update('auth_tokens', [
+            'validator_hash' => hash('sha256', $newValidator),
+            'last_used_at'   => date('Y-m-d H:i:s'),
+            'ip'             => clientIp(),
+        ], 'id = ?', [(int)$row['id']]);
+
+        self::setRememberCookie($selector . ':' . $newValidator, strtotime((string)$row['expires_at']));
+
+        DB::update('users', ['last_login_at' => date('Y-m-d H:i:s')], 'id = ?', [(int)$row['user_id']]);
+        Audit::loginAttempt((string)$row['username'], true, (int)$row['user_id'], 'remembered');
+
+        return true;
+    }
+
+    private static function forgetRemember(): void
+    {
+        if (!isset($_COOKIE[self::REMEMBER_COOKIE])) {
+            return;
+        }
+        unset($_COOKIE[self::REMEMBER_COOKIE]);
+        self::setRememberCookie('', time() - 42000);
+    }
+
+    /** حذف توکن ماندگار این دستگاه */
+    private static function revokeRememberToken(): void
+    {
+        $raw = (string)($_COOKIE[self::REMEMBER_COOKIE] ?? '');
+        if ($raw !== '' && str_contains($raw, ':')) {
+            [$selector] = explode(':', $raw, 2);
+            if (preg_match('/^[a-f0-9]{32}$/', $selector)) {
+                try {
+                    DB::run('DELETE FROM auth_tokens WHERE selector = ?', [$selector]);
+                } catch (Throwable $e) { /* جدول ممکن است نباشد */ }
+            }
+        }
+        self::forgetRemember();
+    }
+
+    /** حذف همه توکن‌های ماندگار یک کاربر (مثلاً بعد از تغییر رمز) */
+    public static function revokeAllRememberTokens(int $userId): void
+    {
+        try {
+            DB::run('DELETE FROM auth_tokens WHERE user_id = ?', [$userId]);
+        } catch (Throwable $e) { /* جدول ممکن است نباشد */ }
     }
 
     public static function logout(string $reason = 'manual'): void
     {
         if (!empty($_SESSION['user_id'])) {
             Audit::log('logout', 'user', (int)$_SESSION['user_id'], ['reason' => $reason]);
+        }
+
+        // خروج دستی یعنی این دستگاه دیگر نباید خودکار وارد شود
+        if ($reason === 'manual') {
+            self::revokeRememberToken();
         }
 
         $_SESSION = [];

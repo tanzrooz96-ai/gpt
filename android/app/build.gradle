@@ -1,0 +1,40 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.pakhsh.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.pakhsh.app"
+        minSdk 21
+        targetSdk 34
+        versionCode 2
+        versionName "1.1.0"
+    }
+
+    signingConfigs {
+        release {
+            // همان کلیدی که build-apk.sh می‌سازد
+            storeFile file("../keystore/pakhsh.jks")
+            storePassword "pakhsh-release"
+            keyAlias "pakhsh"
+            keyPassword "pakhsh-release"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// اپ عمداً هیچ وابستگی بیرونی ندارد (نه AndroidX، نه کتابخانه دیگر)
+// تا حجمش کم بماند و ساختش آفلاین ممکن باشد.
+dependencies { }

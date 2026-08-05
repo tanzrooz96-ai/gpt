@@ -15,6 +15,8 @@ rm -f "$OUT"
 zip -r -q "$OUT" . \
   -x '.git/*' \
   -x 'legacy/*' \
+  -x 'android/*' \
+  -x '*.apk' \
   -x 'config/config.php' \
   -x 'config/installed.lock' \
   -x 'storage/backups/*.sql*' \

@@ -224,6 +224,8 @@ html {
   -webkit-text-size-adjust: 100%;
   /* جلوگیری از پرش صفحه هنگام باز شدن مودال */
   scrollbar-gutter: stable;
+  /* در اپ، کشیدن بیش از حد نباید صفحه را «رها» کند یا رفرش بزند */
+  overscroll-behavior-y: contain;
 }
 
 body {
@@ -244,6 +246,17 @@ body {
   background-attachment: fixed;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+  /* هاله آبیِ لمس اندروید در یک اپ ناخوشایند است */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* عناصر رابط انتخاب‌شدنی نباشند تا لمس طولانی منوی کپی نیاورد.
+   متن محتوا (کارت، جدول، رسید) عمداً استثنا شده تا کاربر بتواند
+   شماره فاکتور یا مبلغ را کپی کند. */
+.topbar, .bottomnav, .btn, .chip, .task-tile, .icon-btn,
+.steps, .pager, .tabbar, .product-tap, .qty-clear, .switch {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* اعداد مبلغ و تاریخ هم‌عرض بمانند تا در لیست‌ها ردیف بشوند */
@@ -718,6 +731,8 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
 
 /* ردیف لیست (نمای موبایل) */
 .list-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
   display: flex;
   align-items: center;
   gap: var(--sp-3);
@@ -860,6 +875,11 @@ table.data td.wrap { white-space: normal; min-width: 160px; }
   display: flex;
   flex-direction: column;
   position: relative;
+  /* مرورگر کارت‌های بیرون از دید را رندر نمی‌کند — با کاتالوگ چندصدتایی
+     اسکرول و بارگذاری اولیه محسوس سبک‌تر می‌شود.
+     contain-intrinsic-size ارتفاع تخمینی می‌دهد تا نوار اسکرول نپرد. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 208px;
   background: var(--glass);
   backdrop-filter: blur(var(--blur));
   -webkit-backdrop-filter: blur(var(--blur));

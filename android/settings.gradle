@@ -1,0 +1,2 @@
+rootProject.name = "PakhshApp"
+include ":app"
